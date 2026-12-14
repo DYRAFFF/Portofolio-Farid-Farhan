@@ -47,8 +47,4 @@ Website portofolio pribadi yang menampilkan profil, keahlian, riwayat pendidikan
 │   └── main.js
 ├── index.html
 ├── .gitignore
-<<<<<<< HEAD
 └── README.md
-=======
-└── README.md
->>>>>>> 01c073de50fe1a04ae6ad811639d64c0ad07388a
