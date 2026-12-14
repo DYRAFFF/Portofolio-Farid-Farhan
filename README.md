@@ -2,7 +2,7 @@
 
 Website portofolio pribadi yang menampilkan profil, keahlian, riwayat pendidikan, dan arsip karya proyek pengembangan web maupun desain UI/UX.
 
-**Live Demo:** [https://dyrafff.github.io/Portofolio/](https://dyrafff.github.io/Portofolio/)
+**Live Demo:** [https://dyrafff.github.io/Portofolio-Farid-Farhan](https://dyrafff.github.io/Portofolio-Farid-Farhan)
 
 ---
 
