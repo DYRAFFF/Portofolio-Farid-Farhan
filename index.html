@@ -15,26 +15,28 @@
   <meta property="og:image" content="https://dyrafff.github.io/Portofolio-Farid-Farhan/assets/profile.jpeg">
   <meta name="twitter:card" content="summary">
   <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239a3412'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='white'%3EMF%3C/text%3E%3C/svg%3E">
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230a1020'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%235b8cff'%3EMF%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&amp;family=Poppins:ital,wght@0,400;0,500;0,600;1,500;1,600&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
     rel="stylesheet">
   <link
     href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
     rel="stylesheet">
-  <script>try { var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); document.documentElement.setAttribute('data-theme', t) } catch (e) { }</script>
+  <script>try { var t = localStorage.getItem('theme') || 'dark'; document.documentElement.setAttribute('data-theme', t) } catch (e) { document.documentElement.setAttribute('data-theme', 'dark') }</script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-  <header class="w top">
-    <a class="logo" href="#top">farid farhan.</a>
+  <div class="fx" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="gr"></i></div>
+
+  <header class="ct top">
+    <a class="logo" href="#top">farid farhan<span>.</span></a>
     <nav aria-label="Navigasi / Navigation">
       <a href="#tentang" data-i18n="n_about">tentang</a>
-      <a href="#keahlian" data-i18n="n_skills">keahlian</a>
       <a href="#proyek" data-i18n="n_projects">karya</a>
+      <a href="#keahlian" data-i18n="n_skills">keahlian</a>
       <a href="#pendidikan" data-i18n="n_edu">belajar</a>
       <a href="#kontak" data-i18n="n_contact">kontak</a>
     </nav>
@@ -43,178 +45,145 @@
           class="li">ID</span> / <span class="le">EN</span></button>
       <button type="button" class="sq" id="theme" aria-label="Ubah tema / Toggle theme"><span class="ms"
           id="ti">dark_mode</span></button>
+      <a class="pill sm-pill" href="#kontak"><span data-i18n="cta2">Hubungi saya</span><span
+          class="ms m16">arrow_outward</span></a>
     </div>
   </header>
 
-  <main class="w" id="top">
-    <section class="g12 sec">
-      <div class="s7 stack">
-        <div class="card pad rv">
-          <span class="tag clay"><span class="ms m14">waving_hand</span><span data-i18n="badge">Halo semua!
-              Perkenalkan, nama saya</span></span>
-          <h1>Muhammad Farid Farhan</h1>
-          <p class="lead" data-i18n="desc">Saya merupakan mahasiswa beasiswa dari jurusan Teknologi Informasi semester
-            6. Saya suka membuat website, merancang mockup UI di Figma, dan menyusun dokumen serta proposal yang rapi.
-          </p>
-          <div class="row">
-            <a class="btn" href="#proyek"><span data-i18n="cta1">Lihat karya saya</span><span
-                class="ms">arrow_downward</span></a>
-            <a class="btn2" href="#kontak"><span data-i18n="cta2">Hubungi saya</span><span
-                class="ms">chat_bubble_outline</span></a>
-            <a class="btn2" href="assets/CV-Muhammad-Farid-Farhan.pdf" download><span data-i18n="cta3">Unduh
-                CV</span><span class="ms">download</span></a>
-          </div>
+  <main id="top">
+    <!-- HERO -->
+    <section class="ct hero">
+      <div class="hero-l">
+        <span class="tag rv"><i class="dot"></i><span data-i18n="badge">Halo semua! Perkenalkan, nama saya</span>
+          <b>Muhammad Farid Farhan</b></span>
+        <h1 data-i18n="h1">Saya membangun website yang <em>berfungsi</em> dan enak dipakai.</h1>
+        <p class="lead rv" data-i18n="desc">Saya merupakan mahasiswa beasiswa dari jurusan Teknologi Informasi semester
+          6. Saya suka membuat website, merancang mockup UI di Figma, dan menyusun dokumen serta proposal yang rapi.
+        </p>
+        <div class="row rv" style="--d:.1s">
+          <a class="pill" href="#proyek"><span data-i18n="cta1">Lihat karya saya</span><span
+              class="ms m16">arrow_downward</span></a>
+          <a class="pill ghost" href="assets/CV-Muhammad-Farid-Farhan.pdf" download><span data-i18n="cta3">Unduh
+              CV</span><span class="ms m16">download</span></a>
         </div>
-        <div class="g2" id="tentang">
-          <div class="note butter tilt rv" style="--r:-1deg;--d:.1s">
-            <p class="mono lab" data-i18n="n1l">Catatan singkat</p>
-            <p data-i18n="n1">Usia 20 tahun, kuliah di Universitas Siber Indonesia dengan IPK 3,97. Sedang mencari
-              kesempatan magang atau kerja. Bersedia WFH maupun WFO di wilayah Jakarta.</p>
-          </div>
-          <div class="note sage tilt rv" style="--r:1deg;--d:.2s">
-            <p class="mono lab" data-i18n="n2l">Di dalam tim</p>
-            <p class="ser" data-i18n="n2">Saya suka memimpin banyak proyek, menganalisa cara kerja tim dan memberikan
-              saran yang benar, mengatur waktu kerja supaya semuanya selesai tepat waktu.</p>
-          </div>
+        <div class="hero-contact mono rv" style="--d:.15s">
+          <a href="mailto:farid.farhan2019@gmail.com">farid.farhan2019@gmail.com</a>
+          <span>·</span>
+          <a href="https://wa.me/6285946522332" target="_blank" rel="noopener">WhatsApp</a>
         </div>
       </div>
-      <div class="s5 rv rv-r" style="--d:.15s">
-        <figure class="polaroid tilt" style="--r:2deg">
-          <div class="tape"></div>
+
+      <div class="hero-r rv rv-r" style="--d:.15s">
+        <figure class="portrait">
           <div class="pic"><span class="ini">MF</span><img src="assets/profile.jpeg" alt="Foto Muhammad Farid Farhan"
               onerror="this.remove()"></div>
-          <figcaption><span class="cap">Muhammad Farid Farhan</span><span class="mono sm">JKT · ID</span></figcaption>
+          <figcaption class="mono"><span>Muhammad Farid Farhan</span><span>JKT · ID</span></figcaption>
         </figure>
+        <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"></path>
+          </defs>
+          <circle cx="60" cy="60" r="58" class="seal-bg"></circle>
+          <text class="seal-t">
+            <textPath href="#circ">OPEN FOR INTERNSHIP ✦ TERBUKA UNTUK MAGANG ✦</textPath>
+          </text>
+          <text x="60" y="68" text-anchor="middle" class="seal-c">2026</text>
+        </svg>
       </div>
     </section>
 
-    <section class="g12 sec" id="keahlian">
-      <div class="s7 card pad2 stack2 rv rv-l">
-        <div>
-          <span class="eb" data-i18n="sk_eb">Keahlian</span>
-          <h2 data-i18n="sk_t">Yang sudah saya pelajari</h2>
-        </div>
-        <div class="g2">
-          <div>
-            <h3 class="h3i"><span class="ms pri">code</span><span data-i18n="sk1">Web &amp; Desain</span></h3>
-            <p class="mu" data-i18n="sk1d">Membuat website dimulai dari database, backend hingga frontend dan merancang
-              mockup UI pada aplikasi Figma.</p>
-          </div>
-          <div>
-            <h3 class="h3i"><span class="ms pri">description</span><span data-i18n="sk2">Dokumen &amp; Tim</span></h3>
-            <p class="mu" data-i18n="sk2d">Menyusun laporan, proposal, dan dokumen teknis, menulis artikel, serta
-              menganalisis kinerja tim untuk mencapai tujuan tepat waktu.</p>
-          </div>
-        </div>
-        <div class="sgs">
-          <div>
-            <p class="mono lab" data-i18n="g1">Web &amp; Pemrograman</p>
-            <div class="chips nb"><span class="chip">Website</span><span class="chip">Java</span><span
-                class="chip">JavaScript</span><span class="chip">Python</span><span class="chip">Spring Boot</span><span
-                class="chip">Flask</span></div>
-          </div>
-          <div>
-            <p class="mono lab">Database &amp; Tools</p>
-            <div class="chips nb"><span class="chip">MySQL</span><span class="chip">Git</span><span
-                class="chip">GitHub</span><span class="chip">VS Code</span><span class="chip">Figma</span></div>
-          </div>
-          <div>
-            <p class="mono lab" data-i18n="g3">Jaringan</p>
-            <div class="chips nb"><span class="chip">LAN Crimping</span><span class="chip">Cisco Packet
-                Tracer</span><span class="chip">Mikrotik</span></div>
-          </div>
-          <div>
-            <p class="mono lab" data-i18n="g4">Dokumen &amp; Penulisan</p>
-            <div class="chips nb"><span class="chip">Proposal</span><span class="chip"
-                data-i18n="ch_art">Artikel</span><span class="chip">Medium</span><span class="chip"
-                data-i18n="ch_rep">Laporan</span><span class="chip" data-i18n="ch_td">Dokumen teknis</span><span
-                class="chip">PowerPoint</span><span class="chip">Microsoft
-                Word</span></div>
-          </div>
-          <div>
-            <p class="mono lab" data-i18n="g5">Kerja Tim &amp; Lainnya</p>
-            <div class="chips nb"><span class="chip" data-i18n="ch_team">Analisis kerja tim</span><span class="chip"
-                data-i18n="ch_trend">Tren media sosial</span><span class="chip" data-i18n="ch_en">Bahasa
-                Inggris</span></div>
-          </div>
-        </div>
+    <!-- MARQUEE -->
+    <div class="marq" aria-hidden="true">
+      <div class="marq-in">
+        <span>UI/UX Design ✦ Web Development ✦ Flask ✦ Spring Boot ✦ Figma ✦ MySQL ✦ Technical Writing ✦ </span>
+        <span>UI/UX Design ✦ Web Development ✦ Flask ✦ Spring Boot ✦ Figma ✦ MySQL ✦ Technical Writing ✦ </span>
       </div>
-      <div class="s5 card paper pad2 stack2 rv rv-r" id="pendidikan" style="--d:.1s">
-        <div class="between">
-          <div><span class="eb" data-i18n="edu_eb">Jejak Belajar</span>
-            <h2 data-i18n="edu_t">Pendidikan</h2>
-          </div>
-          <span class="ms mu big">school</span>
+    </div>
+
+    <!-- TENTANG / STATS -->
+    <section class="ct sec about" id="tentang">
+      <div class="g12">
+        <div class="s5">
+          <span class="eb" data-i18n="ab_eb">Tentang saya</span>
+          <h2 data-i18n="ab_t">Dari ide awal sampai website yang jadi.</h2>
         </div>
-        <div class="stack">
-          <div class="card inner">
-            <div class="between"><span class="mono pri sm">2024 — 2028</span><span class="mono sm badge">Semester
-                6</span></div>
-            <h3 data-i18n="e1">Teknologi Informasi</h3>
-            <p class="mu">Universitas Siber Indonesia</p>
-          </div>
-          <div class="card inner"><span class="mono pri sm">2021 — 2024</span>
-            <h3 data-i18n="e2">Teknik Komputer dan Jaringan</h3>
-            <p class="mu">SMK 3 Perguruan Cikini</p>
+        <div class="s7 stack">
+          <p class="big-p rv" data-i18n="n1">Usia 20 tahun, kuliah di Universitas Siber Indonesia dengan IPK 3,97. Sedang
+            mencari kesempatan magang atau kerja. Bersedia WFH maupun WFO di wilayah Jakarta.</p>
+          <div class="stats">
+            <div class="stat rv"><b data-count="3.97" data-dec="2">3,97</b><span data-i18n="st1">IPK</span></div>
+            <div class="stat rv" style="--d:.07s"><b data-count="6">6</b><span data-i18n="st2">Semester</span></div>
+            <div class="stat rv" style="--d:.14s"><b data-count="4">4</b><span data-i18n="st3">Proyek &amp; lomba</span>
+            </div>
+            <div class="stat rv" style="--d:.21s"><b data-count="2">2</b><span data-i18n="st4">Proyek dipimpin</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="sec" id="proyek">
-      <div class="between wrap rv">
+    <!-- PROYEK -->
+    <section class="ct sec" id="proyek">
+      <div class="between wrap sec-h">
         <div><span class="eb" data-i18n="pr_eb">Arsip Karya</span>
-          <h2 class="h2l" data-i18n="pr_t">Beberapa hal yang pernah saya bangun</h2>
+          <h2 data-i18n="pr_t">Beberapa hal yang pernah saya bangun</h2>
         </div>
         <p class="mu maxs" data-i18n="pr_s">Proyek kuliah, lomba, dan prototype UI.</p>
       </div>
+
       <div class="g12 gp">
-        <article class="s7 card pad stack rv rv-l">
+        <article class="s7 pc rv">
           <div class="media"><span class="ms big">language</span><img src="assets/kantin.jpeg"
               alt="Tampilan website Kantin-Digital" loading="lazy" decoding="async" onerror="this.remove()"></div>
-          <div class="between wrap"><span class="tag clay">Website</span><span class="mono sm mu">Web · Localhost</span>
-          </div>
-          <h3 class="h3l">Kantin-Digital</h3>
-          <p class="mu" data-i18n="p1">Website kantin digital merupakan aplikasi web terintegrasi yang menghubungkan
-            Mahasiswa, Penjual (Tenant Lapak), dan Admin Kampus, lengkap dengan Display Antrian Real-Time untuk layar
-            TV/monitor di area kantin. Website ini dibuat dengan bahasa pemrograman Python dan framework Flask dengan
-            database MySQL. Dalam proyek ini saya bertugas sebagai ketua proyek untuk menentukan teknologi yang akan
-            digunakan, fitur, serta dashboard yang akan tersedia pada website ini.</p>
-          <div class="row">
-            <a class="more" href="#kontak"><span data-i18n="ask">Tanya soal proyek ini</span><span
-                class="ms m16">arrow_forward</span></a>
-            <a class="more" href="https://github.com/DYRAFFF/kantin-digital" target="_blank"
-              rel="noopener noreferrer"><span>GitHub</span><span class="ms m16">north_east</span></a>
+          <div class="pc-b">
+            <div class="between wrap"><span class="mono idx">01</span><span class="mono sm mu">Python · Flask · MySQL</span>
+            </div>
+            <h3>Kantin-Digital</h3>
+            <p class="mu" data-i18n="p1">Website kantin digital merupakan aplikasi web terintegrasi yang menghubungkan
+              Mahasiswa, Penjual (Tenant Lapak), dan Admin Kampus, lengkap dengan Display Antrian Real-Time untuk layar
+              TV/monitor di area kantin. Website ini dibuat dengan bahasa pemrograman Python dan framework Flask dengan
+              database MySQL. Dalam proyek ini saya bertugas sebagai ketua proyek untuk menentukan teknologi yang akan
+              digunakan, fitur, serta dashboard yang akan tersedia pada website ini.</p>
+            <div class="row">
+              <a class="more" href="#kontak"><span data-i18n="ask">Tanya soal proyek ini</span><span
+                  class="ms m16">arrow_forward</span></a>
+              <a class="more" href="https://github.com/DYRAFFF/kantin-digital" target="_blank"
+                rel="noopener noreferrer"><span>GitHub</span><span class="ms m16">north_east</span></a>
+            </div>
           </div>
         </article>
-        <article class="s5 card pad stack butter tilt rv rv-r off" style="--r:1deg;--d:.1s">
+
+        <article class="s5 pc rv rv-r" style="--d:.1s">
           <div class="media"><span class="ms big">local_library</span><img src="assets/perpus.webp"
               alt="Tampilan website Perpustakaan-Digital" loading="lazy" decoding="async" onerror="this.remove()"></div>
-          <div class="between wrap"><span class="tag plain">Website</span><span class="mono sm mu">Web ·
-              Localhost</span></div>
-          <h3 class="h3l">Perpustakaan-Digital</h3>
-          <p class="mu" data-i18n="p2">Website perpustakaan digital merupakan aplikasi Sistem Informasi Manajemen
-            Perpustakaan Digital berbasis web full-stack menggunakan Spring Boot sebagai REST API backend, MySQL sebagai
-            basis data, serta HTML, CSS, dan Vanilla JavaScript untuk antarmuka pengguna (Admin &amp; Anggota). Pada
-            proyek ini saya bertugas sebagai ketua proyek untuk memimpin jalannya proyek ini dan juga bekerja dalam
-            pembuatan laporan akhir dari website ini.</p>
-          <div class="row">
-            <a class="more" href="#kontak"><span data-i18n="ask">Tanya soal proyek ini</span><span
-                class="ms m16">arrow_forward</span></a>
-            <a class="more" href="https://github.com/DYRAFFF/Perpustakaan-digital" target="_blank"
-              rel="noopener noreferrer"><span>GitHub</span><span class="ms m16">north_east</span></a>
+          <div class="pc-b">
+            <div class="between wrap"><span class="mono idx">02</span><span class="mono sm mu">Spring Boot · MySQL</span>
+            </div>
+            <h3>Perpustakaan-Digital</h3>
+            <p class="mu" data-i18n="p2">Website perpustakaan digital merupakan aplikasi Sistem Informasi Manajemen
+              Perpustakaan Digital berbasis web full-stack menggunakan Spring Boot sebagai REST API backend, MySQL
+              sebagai basis data, serta HTML, CSS, dan Vanilla JavaScript untuk antarmuka pengguna (Admin &amp;
+              Anggota). Pada proyek ini saya bertugas sebagai ketua proyek untuk memimpin jalannya proyek ini dan juga
+              bekerja dalam pembuatan laporan akhir dari website ini.</p>
+            <div class="row">
+              <a class="more" href="#kontak"><span data-i18n="ask">Tanya soal proyek ini</span><span
+                  class="ms m16">arrow_forward</span></a>
+              <a class="more" href="https://github.com/DYRAFFF/Perpustakaan-digital" target="_blank"
+                rel="noopener noreferrer"><span>GitHub</span><span class="ms m16">north_east</span></a>
+            </div>
           </div>
         </article>
-        <article class="s8 card pad g2c rv rv-l">
-          <div class="media"><span class="ms big">account_balance_wallet</span><img src="assets/BIZIFA PAY.jpeg"
+
+        <article class="s7 pc rv">
+          <div class="media"><span class="ms big">account_balance_wallet</span><img src="assets/BIZIFA%20PAY.jpeg"
               alt="Tampilan prototype E-Wallet BIZIFA PAY" loading="lazy" decoding="async" onerror="this.remove()">
           </div>
-          <div class="stack">
-            <span class="tag clay">Prototype</span>
-            <h3 class="h3l">Prototype E-Wallet BIZIFA PAY</h3>
+          <div class="pc-b">
+            <div class="between wrap"><span class="mono idx">03</span><span class="mono sm mu">Figma · UI/UX ·
+                Prototype</span></div>
+            <h3>Prototype E-Wallet BIZIFA PAY</h3>
             <p class="mu" data-i18n="p4">Prototype aplikasi di Figma dengan inovasi untuk memudahkan mahasiswa membayar
               secara digital, dilengkapi fitur pengingat pengeluaran agar tidak boros.</p>
-            <p class="mono sm mu">Figma · UI/UX · Prototype</p>
             <div class="row">
               <a class="more" href="#kontak"><span data-i18n="ask">Tanya soal proyek ini</span><span
                   class="ms m16">arrow_forward</span></a>
@@ -225,78 +194,188 @@
             </div>
           </div>
         </article>
-        <article class="s4 card pad stack clay tilt rv rv-r" style="--r:-1deg;--d:.1s">
-          <span class="ms pri big">emoji_events</span>
-          <span class="tag sage" data-i18n="t3">Lomba 2026</span>
-          <h3 class="h3l">GEMASTIK 2026</h3>
-          <p class="mu" data-i18n="p3">Saya dan tim mengikuti lomba GEMASTIK 2026 di kategori Pengembangan Perangkat
-            Lunak, dan saya bertugas sebagai perancang UI/UX aplikasi, sekaligus menyusun proposal, dokumen teknis, dan
-            surat pernyataan untuk tim.</p>
-          <p class="mono sm mu">UI/UX · Proposal</p>
 
-          <p class="mono sm pri">Hasil: Kami hanya sampai di Babak Penyisihan.</p>
-          <a class="more" href="#kontak"><span data-i18n="ask">Tanya soal proyek ini</span><span
-              class="ms m16">arrow_forward</span></a>
+        <article class="s5 pc award rv rv-r" style="--d:.1s">
+          <div class="pc-b">
+            <div class="between wrap"><span class="mono idx">04</span><span class="tag sm-tag" data-i18n="t3">Lomba
+                2026</span></div>
+            <span class="ms trophy">emoji_events</span>
+            <h3>GEMASTIK 2026</h3>
+            <p class="mu" data-i18n="p3">Saya dan tim mengikuti lomba GEMASTIK 2026 di kategori Pengembangan Perangkat
+              Lunak, dan saya bertugas sebagai perancang UI/UX aplikasi, sekaligus menyusun proposal, dokumen teknis,
+              dan surat pernyataan untuk tim.</p>
+            <p class="mono sm mu">UI/UX · Proposal</p>
+            <p class="mono sm res" data-i18n="p3r">Hasil: Kami hanya sampai di Babak Penyisihan.</p>
+            <a class="more" href="#kontak"><span data-i18n="ask">Tanya soal proyek ini</span><span
+                class="ms m16">arrow_forward</span></a>
+          </div>
         </article>
       </div>
     </section>
 
-    <section class="card pad2 sec rv" id="tulisan" data-opt>
-      <div class="between wrap">
+    <!-- KEAHLIAN -->
+    <section class="ct sec" id="keahlian">
+      <div class="g12">
+        <div class="s5 sticky">
+          <span class="eb" data-i18n="sk_eb">Keahlian</span>
+          <h2 data-i18n="sk_t">Yang sudah saya pelajari</h2>
+          <div class="stack sk-intro">
+            <div>
+              <h3 class="h3i"><span class="ms pri">code</span><span data-i18n="sk1">Web &amp; Desain</span></h3>
+              <p class="mu" data-i18n="sk1d">Membuat website dimulai dari database, backend hingga frontend dan
+                merancang mockup UI pada aplikasi Figma.</p>
+            </div>
+            <div>
+              <h3 class="h3i"><span class="ms pri">description</span><span data-i18n="sk2">Dokumen &amp; Tim</span>
+              </h3>
+              <p class="mu" data-i18n="sk2d">Menyusun laporan, proposal, dan dokumen teknis, menulis artikel, serta
+                menganalisis kinerja tim untuk mencapai tujuan tepat waktu.</p>
+            </div>
+          </div>
+        </div>
+        <div class="s7 svc">
+          <div class="svc-r rv">
+            <span class="mono idx">01</span>
+            <div>
+              <h3 data-i18n="g1">Web &amp; Pemrograman</h3>
+              <div class="chips"><span class="chip">Website</span><span class="chip">Java</span><span
+                  class="chip">JavaScript</span><span class="chip">Python</span><span class="chip">Spring Boot</span><span
+                  class="chip">Flask</span></div>
+            </div>
+          </div>
+          <div class="svc-r rv">
+            <span class="mono idx">02</span>
+            <div>
+              <h3>Database &amp; Tools</h3>
+              <div class="chips"><span class="chip">MySQL</span><span class="chip">Git</span><span
+                  class="chip">GitHub</span><span class="chip">VS Code</span><span class="chip">Figma</span></div>
+            </div>
+          </div>
+          <div class="svc-r rv">
+            <span class="mono idx">03</span>
+            <div>
+              <h3 data-i18n="g3">Jaringan</h3>
+              <div class="chips"><span class="chip">LAN Crimping</span><span class="chip">Cisco Packet Tracer</span><span
+                  class="chip">Mikrotik</span></div>
+            </div>
+          </div>
+          <div class="svc-r rv">
+            <span class="mono idx">04</span>
+            <div>
+              <h3 data-i18n="g4">Dokumen &amp; Penulisan</h3>
+              <div class="chips"><span class="chip">Proposal</span><span class="chip"
+                  data-i18n="ch_art">Artikel</span><span class="chip">Medium</span><span class="chip"
+                  data-i18n="ch_rep">Laporan</span><span class="chip" data-i18n="ch_td">Dokumen teknis</span><span
+                  class="chip">PowerPoint</span><span class="chip">Microsoft Word</span></div>
+            </div>
+          </div>
+          <div class="svc-r rv">
+            <span class="mono idx">05</span>
+            <div>
+              <h3 data-i18n="g5">Kerja Tim &amp; Lainnya</h3>
+              <div class="chips"><span class="chip" data-i18n="ch_team">Analisis kerja tim</span><span class="chip"
+                  data-i18n="ch_trend">Tren media sosial</span><span class="chip" data-i18n="ch_en">Bahasa
+                  Inggris</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="ct sec quote rv">
+      <span class="mono lab" data-i18n="n2l">Di dalam tim</span>
+      <blockquote data-i18n="n2">Saya suka memimpin banyak proyek, menganalisa cara kerja tim dan memberikan saran
+        yang benar, mengatur waktu kerja supaya semuanya selesai tepat waktu.</blockquote>
+      <div class="by"><span class="av"><img src="assets/profile.jpeg" alt="" onerror="this.remove()"></span><span
+          class="mono sm">Muhammad Farid Farhan</span></div>
+    </section>
+
+    <!-- PENDIDIKAN -->
+    <section class="ct sec" id="pendidikan">
+      <div class="between wrap sec-h">
+        <div><span class="eb" data-i18n="edu_eb">Jejak Belajar</span>
+          <h2 data-i18n="edu_t">Pendidikan</h2>
+        </div>
+        <span class="ms big mu">school</span>
+      </div>
+      <div class="g2">
+        <div class="ec rv">
+          <div class="between"><span class="mono yr">2024 — 2028</span><span class="mono sm bd">Semester 6</span></div>
+          <h3 data-i18n="e1">Teknologi Informasi</h3>
+          <p class="mu">Universitas Siber Indonesia</p>
+        </div>
+        <div class="ec rv" style="--d:.1s">
+          <div class="between"><span class="mono yr">2021 — 2024</span></div>
+          <h3 data-i18n="e2">Teknik Komputer dan Jaringan</h3>
+          <p class="mu">SMK 3 Perguruan Cikini</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TULISAN (opsional: muncul bila link Medium diisi) -->
+    <section class="ct sec" id="tulisan" data-opt>
+      <div class="banner rv">
         <div>
           <span class="eb" data-i18n="wr_eb">Tulisan</span>
-          <h2 class="h2l" data-i18n="wr_t">Artikel yang saya tulis</h2>
-          <p class="mu" style="margin-top:8px;max-width:32rem" data-i18n="wr_d">Kumpulan artikel yang saya tulis di
+          <h2 data-i18n="wr_t">Artikel yang saya tulis</h2>
+          <p class="mu" style="margin-top:10px;max-width:32rem" data-i18n="wr_d">Kumpulan artikel yang saya tulis di
             Medium.</p>
         </div>
-        <a class="btn" href="https://medium.com/@farid.farhan" target="_blank" rel="noopener noreferrer"><span
+        <a class="pill" href="https://medium.com/@farid.farhan" target="_blank" rel="noopener noreferrer"><span
             data-i18n="wr_b">Baca di Medium</span><span class="ms m16">north_east</span></a>
       </div>
     </section>
 
-    <section class="card contact sec rv" id="kontak">
-      <div class="g12 gc">
-        <div class="s5 stack2 split">
-          <div class="stack">
-            <span class="eb" data-i18n="ct_eb">Kartu Pos</span>
-            <h2 class="h2l" data-i18n="ct_t">Mau bekerja sama dengan saya?</h2>
-            <p class="mu" data-i18n="ct_d">Hubungi saya lewat email atau WhatsApp, atau tinggalkan pesan di sini.</p>
-          </div>
-          <div class="stack topline">
-            <a class="mail" href="mailto:farid.farhan2019@gmail.com">farid.farhan2019@gmail.com</a>
-            <div class="row">
-              <a class="chip btnchip" href="https://wa.me/6285946522332" target="_blank" rel="noopener">WhatsApp</a>
-              <a class="chip btnchip" href="https://github.com/DYRAFFF" target="_blank" rel="noopener">GitHub</a>
-              <a class="chip btnchip" href="https://www.linkedin.com/in/GANTI-USERNAME-LINKEDIN" target="_blank"
-                rel="noopener">LinkedIn</a>
+    <!-- KONTAK -->
+    <section class="ct sec contact" id="kontak">
+      <div class="contact-in rv">
+        <div class="g12 gc">
+          <div class="s5 stack2">
+            <div class="stack">
+              <span class="eb" data-i18n="ct_eb">Kartu Pos</span>
+              <h2 data-i18n="ct_t">Mau bekerja sama dengan saya?</h2>
+              <p class="mu" data-i18n="ct_d">Hubungi saya lewat email atau WhatsApp, atau tinggalkan pesan di sini.</p>
+            </div>
+            <div class="stack topline">
+              <a class="mail" href="mailto:farid.farhan2019@gmail.com">farid.farhan2019@gmail.com</a>
+              <div class="row">
+                <a class="chip btnchip" href="https://wa.me/6285946522332" target="_blank" rel="noopener">WhatsApp</a>
+                <a class="chip btnchip" href="https://github.com/DYRAFFF" target="_blank" rel="noopener">GitHub</a>
+                <a class="chip btnchip" href="https://www.linkedin.com/in/GANTI-USERNAME-LINKEDIN" target="_blank"
+                  rel="noopener">LinkedIn</a>
+              </div>
             </div>
           </div>
+          <form class="s7 stack2" id="cf" data-endpoint="https://formspree.io/f/GANTI-ID-FORMSPREE">
+            <div class="g2">
+              <label><span class="mono sm mu" data-i18n="f_n">Nama kamu</span><input name="n" required
+                  autocomplete="name"></label>
+              <label><span class="mono sm mu" data-i18n="f_e">Email</span><input name="e" type="email" required
+                  autocomplete="email"></label>
+            </div>
+            <label><span class="mono sm mu" data-i18n="f_m">Pesan</span><textarea name="m" rows="4"
+                required></textarea></label>
+            <div class="between wrap">
+              <button class="pill" type="submit"><span data-i18n="f_s">Kirim pesan</span><span
+                  class="ms m16">send</span></button>
+              <p class="ok" id="fm" hidden data-i18n="f_mail">Aplikasi emailmu akan terbuka. Tinggal kirim ya!</p>
+              <p class="ok" id="fo" hidden data-i18n="f_ok">Terima kasih! Pesanmu sudah terkirim.</p>
+              <p class="ok" id="fx" hidden data-i18n="f_err">Pesan gagal terkirim. Coba lagi atau kirim lewat email.</p>
+            </div>
+          </form>
         </div>
-        <form class="s7 stack2" id="cf" data-endpoint="https://formspree.io/f/GANTI-ID-FORMSPREE">
-          <div class="g2">
-            <label><span class="mono sm mu" data-i18n="f_n">Nama kamu</span><input name="n" required
-                autocomplete="name"></label>
-            <label><span class="mono sm mu" data-i18n="f_e">Email</span><input name="e" type="email" required
-                autocomplete="email"></label>
-          </div>
-          <label><span class="mono sm mu" data-i18n="f_m">Pesan</span><textarea name="m" rows="3"
-              required></textarea></label>
-          <div class="between wrap">
-            <button class="btn" type="submit"><span data-i18n="f_s">Kirim pesan</span><span
-                class="ms m16">send</span></button>
-            <p class="ok" id="fm" hidden data-i18n="f_mail">Aplikasi emailmu akan terbuka. Tinggal kirim ya!</p>
-            <p class="ok" id="fo" hidden data-i18n="f_ok">Terima kasih! Pesanmu sudah terkirim.</p>
-            <p class="ok" id="fx" hidden data-i18n="f_err">Pesan gagal terkirim. Coba lagi atau kirim lewat email.</p>
-          </div>
-        </form>
       </div>
     </section>
   </main>
 
-  <footer class="w foot mono">
-    <p data-i18n="foot">© 2026 Muhammad Farid Farhan · Jakarta Selatan</p>
-    <div><a href="#tentang" data-i18n="n_about">tentang</a><a href="#proyek" data-i18n="n_projects">karya</a><a
-        href="#kontak" data-i18n="n_contact">kontak</a></div>
+  <footer class="ct foot">
+    <div class="mega" aria-hidden="true">farid farhan.</div>
+    <div class="foot-r mono">
+      <p data-i18n="foot">© 2026 Muhammad Farid Farhan · Jakarta Selatan</p>
+      <div><a href="#tentang" data-i18n="n_about">tentang</a><a href="#proyek" data-i18n="n_projects">karya</a><a
+          href="#kontak" data-i18n="n_contact">kontak</a></div>
+    </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>

@@ -108,6 +108,25 @@
   fit();
   addEventListener('resize', fit);
 
+  /* ---------- Hitung naik pada angka statistik ---------- */
+  $$('[data-count]').forEach(function (el) {
+    var to = parseFloat(el.getAttribute('data-count')), dec = +el.getAttribute('data-dec') || 0;
+    var fmt = function (v) { return v.toFixed(dec).replace('.', ','); };
+    if (reduce || !('IntersectionObserver' in window)) { el.textContent = fmt(to); return; }
+    el.textContent = fmt(0);
+    var o = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return;
+      o.disconnect();
+      var t0 = performance.now();
+      (function step(t) {
+        var p = Math.min((t - t0) / 1400, 1), v = to * (1 - Math.pow(1 - p, 3));
+        el.textContent = fmt(v);
+        if (p < 1) raf(step);
+      })(t0);
+    }, { threshold: 0.6 });
+    o.observe(el);
+  });
+
   /* ---------- GSAP + ScrollTrigger + Lenis ---------- */
   var hasGsap = !!(window.gsap && window.ScrollTrigger);
   if (hasGsap) gsap.registerPlugin(ScrollTrigger);
@@ -128,7 +147,7 @@
         var id = a.getAttribute('href');
         if (id === '#top') { e.preventDefault(); lenis.scrollTo(0); return; }
         var target = id.length > 1 ? $(id) : null;
-        if (target) { e.preventDefault(); lenis.scrollTo(target, { offset: -24 }); }
+        if (target) { e.preventDefault(); lenis.scrollTo(target, { offset: -80 }); }
       });
     });
     // textarea tetap bisa discroll sendiri
@@ -146,7 +165,7 @@
             if (!p) return;
             if (/^\s+$/.test(p)) { frag.appendChild(d.createTextNode(p)); return; }
             var w = d.createElement('span'), i = d.createElement('span');
-            w.className = 'w'; i.className = 'wi'; i.textContent = p;
+            w.className = 'wd'; i.className = 'wi'; i.textContent = p;
             w.appendChild(i); frag.appendChild(w);
           });
           n.parentNode.replaceChild(frag, n);

@@ -9,9 +9,9 @@ Website portofolio pribadi yang menampilkan profil, keahlian, riwayat pendidikan
 ## Fitur Utama
 
 - **Bilingual (ID / EN):** Dukungan pergantian bahasa secara instan antara Bahasa Indonesia dan Bahasa Inggris (`js/i18n.js`).
-- **Dark & Light Mode:** Tema gelap dan terang otomatis mengikuti preferensi sistem dan tersimpan di `localStorage`.
+- **Dark & Light Mode:** Tema gelap sebagai default (bergaya agensi digital premium), bisa diganti ke terang lewat tombol dan tersimpan di `localStorage`.
 - **Responsive & Lightweight:** Dibangun menggunakan HTML5, CSS3 murni (Custom Properties & CSS Grid), dan Vanilla JavaScript tanpa framework berat.
-- **Animasi Interaktif:** Efek *scroll-reveal* menggunakan `IntersectionObserver` serta komponen kartu bergaya *editorial notes* dan *polaroid*.
+- **Animasi Interaktif:** Efek *scroll-reveal* menggunakan `IntersectionObserver` marquee, angka statistik yang menghitung naik, judul muncul per kata (GSAP + Lenis), dan kartu proyek bergaya agensi.
 
 ---
 
