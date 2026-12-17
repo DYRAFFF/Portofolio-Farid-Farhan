@@ -99,6 +99,14 @@
       .then(function () { btn.disabled = false; });
   });
 
+  /* ---------- Skala otomatis di layar sangat lebar / saat browser di-zoom out ---------- */
+  function fit() {
+    var z = Math.min(window.innerWidth / 1920, 6);
+    d.body.style.zoom = z < 1.05 ? 1 : z;
+  }
+  fit();
+  addEventListener('resize', fit);
+
   /* ---------- Terapkan bahasa tersimpan (paling akhir) ---------- */
   if (store('lang') === 'en') setLang('en', false);
 })();

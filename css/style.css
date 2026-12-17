@@ -834,3 +834,46 @@ button[data-i18n] {
     grid-template-columns: 1fr 1fr
   }
 }
+
+/* skala otomatis di layar sangat lebar / saat browser di-zoom out */
+@media(min-width:2400px) {
+  body {
+    zoom: 1.2
+  }
+}
+
+@media(min-width:3000px) {
+  body {
+    zoom: 1.5
+  }
+}
+
+@media(min-width:3600px) {
+  body {
+    zoom: 1.8
+  }
+}
+
+@media(min-width:4400px) {
+  body {
+    zoom: 2.2
+  }
+}
+
+@media(min-width:5200px) {
+  body {
+    zoom: 2.6
+  }
+}
+
+@media(min-width:6400px) {
+  body {
+    zoom: 3.2
+  }
+}
+
+@media(min-width:7600px) {
+  body {
+    zoom: 3.8
+  }
+}
