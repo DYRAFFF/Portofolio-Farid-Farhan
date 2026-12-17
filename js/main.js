@@ -41,6 +41,7 @@
     d.title = l === 'en' ? window.I18N.en.title : idTitle;
     h.lang = l;
     store('lang', l);
+    if (typeof reflowHeads === 'function') reflowHeads();
   }
   function setLang(l, animate) {
     if (!animate || reduce) { swap(l); return; }
@@ -106,6 +107,77 @@
   }
   fit();
   addEventListener('resize', fit);
+
+  /* ---------- GSAP + ScrollTrigger + Lenis ---------- */
+  var hasGsap = !!(window.gsap && window.ScrollTrigger);
+  if (hasGsap) gsap.registerPlugin(ScrollTrigger);
+
+  /* Lenis: smooth scroll */
+  if (!reduce && window.Lenis) {
+    var lenis = new Lenis({ lerp: 0.1 });
+    if (hasGsap) {
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      (function loop(t) { lenis.raf(t); requestAnimationFrame(loop); })(0);
+    }
+    // klik menu/anchor: geser halus lewat Lenis
+    $$('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var id = a.getAttribute('href');
+        if (id === '#top') { e.preventDefault(); lenis.scrollTo(0); return; }
+        var target = id.length > 1 ? $(id) : null;
+        if (target) { e.preventDefault(); lenis.scrollTo(target, { offset: -24 }); }
+      });
+    });
+    // textarea tetap bisa discroll sendiri
+    $$('textarea').forEach(function (t) { t.setAttribute('data-lenis-prevent', ''); });
+  }
+
+  /* Judul muncul per kata saat discroll */
+  var heads = $$('h1, h2');
+  function splitWords(el) {
+    (function walk(node) {
+      [].slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = d.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (p) {
+            if (!p) return;
+            if (/^\s+$/.test(p)) { frag.appendChild(d.createTextNode(p)); return; }
+            var w = d.createElement('span'), i = d.createElement('span');
+            w.className = 'w'; i.className = 'wi'; i.textContent = p;
+            w.appendChild(i); frag.appendChild(w);
+          });
+          n.parentNode.replaceChild(frag, n);
+        } else if (n.nodeType === 1) { walk(n); }
+      });
+    })(el);
+    el.classList.add('sp');
+    return el.querySelectorAll('.wi');
+  }
+  function setupHeading(el) {
+    if (el._st) { el._st.kill(); el._st = null; }
+    var words = splitWords(el);
+    if (el._done) return; // sudah pernah muncul: langsung tampil
+    gsap.set(words, { yPercent: 110 });
+    el._st = ScrollTrigger.create({
+      trigger: el, start: 'top 90%', once: true,
+      onEnter: function () {
+        el._done = true;
+        gsap.to(words, { yPercent: 0, duration: 0.8, ease: 'power3.out', stagger: 0.07 });
+      }
+    });
+  }
+  // dipanggil lagi setelah ganti bahasa (teks judul diganti)
+  function reflowHeads() {
+    if (!hasGsap || reduce) return;
+    heads.forEach(function (el) { if (el.hasAttribute('data-i18n')) setupHeading(el); });
+  }
+  if (hasGsap && !reduce) {
+    heads.forEach(setupHeading);
+    addEventListener('load', function () { ScrollTrigger.refresh(); });
+  }
 
   /* ---------- Terapkan bahasa tersimpan (paling akhir) ---------- */
   if (store('lang') === 'en') setLang('en', false);

@@ -877,3 +877,44 @@ button[data-i18n] {
     zoom: 3.8
   }
 }
+
+/* ---------- Lenis (smooth scroll) ---------- */
+html.lenis,
+html.lenis body {
+  height: auto
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden
+}
+
+/* ---------- Judul per kata ---------- */
+.sp .w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  max-width: none;
+  padding: 0 0 .14em;
+  margin: 0 0 -.14em
+}
+
+.sp .wi {
+  display: inline-block;
+  will-change: transform
+}
+
+/* ---------- Hover kartu proyek/sertifikat ---------- */
+@media(hover:hover) {
+  article.card.rv {
+    transition: opacity .65s var(--e) var(--d, 0s), transform .65s var(--e) var(--d, 0s), rotate .25s, translate .3s var(--e), box-shadow .3s
+  }
+
+  article.card:hover {
+    translate: 0 -4px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .10)
+  }
+}
