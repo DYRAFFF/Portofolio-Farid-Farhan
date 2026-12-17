@@ -11,6 +11,12 @@
     return null;
   }
 
+  /* ---------- Sembunyikan link yang masih "GANTI-..." ---------- */
+  $$('a[href*="GANTI-"]').forEach(function (a) { a.hidden = true; });
+  $$('[data-opt]').forEach(function (s) {
+    if (!s.querySelector('a:not([hidden])')) s.hidden = true;
+  });
+
   /* ---------- Tema ---------- */
   var ti = $('#ti');
   function icon() { ti.textContent = h.getAttribute('data-theme') === 'dark' ? 'light_mode' : 'dark_mode'; }
@@ -62,15 +68,35 @@
     targets.forEach(function (e) { io.observe(e); });
   }
 
-  /* ---------- Form kontak (mailto) ---------- */
-  var fs = $('#fs');
-  $('#cf').addEventListener('submit', function (e) {
+  /* ---------- Form kontak: Formspree, atau mailto kalau belum diisi ---------- */
+  var cf = $('#cf');
+  var endpoint = cf.getAttribute('data-endpoint') || '';
+  var msgs = ['fm', 'fo', 'fx'].map(function (id) { return $('#' + id); });
+  function show(id) { msgs.forEach(function (m) { m.hidden = m.id !== id; }); }
+
+  cf.addEventListener('submit', function (e) {
     e.preventDefault();
-    var f = this.elements;
-    var body = f.m.value.trim() + '\n\n' + f.n.value.trim() + ' (' + f.e.value.trim() + ')';
-    fs.hidden = false;
-    location.href = 'mailto:farid.farhan2019@gmail.com?subject=' +
-      encodeURIComponent('Portofolio: ' + f.n.value.trim()) + '&body=' + encodeURIComponent(body);
+    var f = cf.elements;
+    var name = f.n.value.trim(), email = f.e.value.trim(), msg = f.m.value.trim();
+
+    if (!endpoint || endpoint.indexOf('GANTI-') > -1) {
+      show('fm');
+      location.href = 'mailto:farid.farhan2019@gmail.com?subject=' +
+        encodeURIComponent('Portofolio: ' + name) +
+        '&body=' + encodeURIComponent(msg + '\n\n' + name + ' (' + email + ')');
+      return;
+    }
+
+    var btn = cf.querySelector('button[type=submit]');
+    btn.disabled = true;
+    fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ name: name, email: email, message: msg })
+    })
+      .then(function (r) { if (!r.ok) throw new Error('gagal'); show('fo'); cf.reset(); })
+      .catch(function () { show('fx'); })
+      .then(function () { btn.disabled = false; });
   });
 
   /* ---------- Terapkan bahasa tersimpan (paling akhir) ---------- */

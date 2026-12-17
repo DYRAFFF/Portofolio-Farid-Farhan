@@ -811,3 +811,26 @@ button[data-i18n] {
     transform: none
   }
 }
+
+/* grup keahlian */
+.sgs {
+  display: grid;
+  gap: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--ln)
+}
+
+.sgs .lab {
+  margin-bottom: 8px
+}
+
+.chips.nb {
+  padding-top: 0;
+  border-top: 0
+}
+
+@media(min-width:640px) {
+  .sgs {
+    grid-template-columns: 1fr 1fr
+  }
+}
