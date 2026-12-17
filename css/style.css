@@ -50,7 +50,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {
@@ -61,7 +61,7 @@ body {
   font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
 }
 
@@ -210,6 +210,67 @@ a {
   transform: translate(-50%, -50%);
   opacity: 0;
   transition: opacity 0.4s ease;
+}
+
+/* ---------- Custom Magnetic Cursor Ring ---------- */
+.c-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid #ffffff;
+  background: transparent;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 0;
+  transition: width 0.28s var(--e), height 0.28s var(--e), background 0.25s ease, opacity 0.3s ease;
+}
+
+.c-ring span {
+  font: 600 10px "JetBrains Mono", monospace;
+  letter-spacing: 0.08em;
+  color: #000;
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 0.2s ease, transform 0.25s var(--e);
+}
+
+.c-ring.on {
+  opacity: 1;
+}
+
+/* Saat hover tombol, link, chip, input */
+.c-ring.is-hover {
+  width: 56px;
+  height: 56px;
+  background: rgba(255, 255, 255, 0.92);
+  border-color: transparent;
+}
+
+/* Saat hover kartu proyek */
+.c-ring.is-view {
+  width: 74px;
+  height: 74px;
+  background: #ffffff;
+  border-color: transparent;
+}
+
+.c-ring.is-view span {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (hover: none),
+(max-width: 899px) {
+  .c-ring {
+    display: none !important;
+  }
 }
 
 /* ---------- header ---------- */
@@ -1053,7 +1114,12 @@ blockquote {
 }
 
 /* ---------- kontak ---------- */
-.contact-in {
+.contact {
+  scroll-margin-top: 96px;
+}
+
+contact-in {
+  overflow: hidden;
   padding: 28px;
   border: 1px solid var(--ln);
   border-top-color: var(--rim);
@@ -1098,18 +1164,25 @@ textarea {
   font: inherit;
   font-size: 0.95rem;
   color: var(--tx);
-  background: color-mix(in srgb, var(--bg) 65%, transparent);
-  border: 1px solid var(--ln);
+  background: var(--card2);
+  border: 1.5px solid var(--ln-strong);
   border-radius: 14px;
   padding: 13px 16px;
   resize: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+input:hover,
+textarea:hover {
+  border-color: var(--mu);
 }
 
 input:focus,
 textarea:focus {
   outline: 0;
-  border-color: var(--ln-strong);
+  background: var(--card);
+  border-color: var(--tx);
+  box-shadow: 0 0 0 3px var(--glow);
 }
 
 .ok {

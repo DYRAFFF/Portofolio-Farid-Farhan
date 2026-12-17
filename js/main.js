@@ -111,6 +111,7 @@
   }
 
   /* ---------- Spotlight metalik di kartu proyek & pendidikan ---------- */
+  /* ---------- Spotlight metalik di kartu proyek & pendidikan ---------- */
   if (!reduce && matchMedia('(hover: hover)').matches) {
     $$('.pc, .ec').forEach(function (card) {
       card.addEventListener('mousemove', function (e) {
@@ -120,22 +121,55 @@
       });
     });
 
-    /* Ambient glow yang mengikuti kursor */
+    /* Ambient glow + Magnetic Cursor Ring */
     var glow = d.createElement('div');
     glow.className = 'cursor-glow';
     d.body.appendChild(glow);
-    var gx = 0, gy = 0, tx = 0, ty = 0;
+
+    var ring = d.createElement('div');
+    ring.className = 'c-ring';
+    ring.innerHTML = '<span>VIEW</span>';
+    d.body.appendChild(ring);
+
+    var gx = 0, gy = 0, rx = 0, ry = 0, tx = 0, ty = 0;
+
     addEventListener('mousemove', function (e) {
       tx = e.clientX;
       ty = e.clientY;
       glow.style.opacity = '1';
+      ring.classList.add('on');
     });
-    addEventListener('mouseleave', function () { glow.style.opacity = '0'; });
+
+    addEventListener('mouseleave', function () {
+      glow.style.opacity = '0';
+      ring.classList.remove('on');
+    });
+
+    // Reaksi saat hover elemen interaktif & kartu proyek
+    $$('a, button, .chip, input, textarea').forEach(function (el) {
+      el.addEventListener('mouseenter', function () { ring.classList.add('is-hover'); });
+      el.addEventListener('mouseleave', function () { ring.classList.remove('is-hover'); });
+    });
+
+    $$('.pc').forEach(function (card) {
+      card.addEventListener('mouseenter', function () {
+        ring.classList.remove('is-hover');
+        ring.classList.add('is-view');
+      });
+      card.addEventListener('mouseleave', function () {
+        ring.classList.remove('is-view');
+      });
+    });
+
     (function follow() {
-      gx += (tx - gx) * 0.1;
-      gy += (ty - gy) * 0.1;
+      gx += (tx - gx) * 0.08;
+      gy += (ty - gy) * 0.08;
+      rx += (tx - rx) * 0.16;
+      ry += (ty - ry) * 0.16;
       glow.style.left = gx + 'px';
       glow.style.top = gy + 'px';
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
       raf(follow);
     })();
   }
@@ -175,6 +209,7 @@
   function fit() {
     var z = Math.min(window.innerWidth / 1920, 6);
     d.body.style.zoom = z < 1.05 ? 1 : z;
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
   }
   fit();
   addEventListener('resize', fit);
