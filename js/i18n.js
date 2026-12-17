@@ -1,11 +1,9 @@
-/* Teks Bahasa Indonesia ada langsung di index.html (default).
-   File ini berisi terjemahan Inggris, dicocokkan lewat atribut data-i18n. */
 window.I18N = {
   en: {
     title: 'Muhammad Farid Farhan — Notes & Work',
     n_about: 'about', n_skills: 'skills', n_projects: 'work', n_edu: 'learning', n_contact: 'contact',
-    badge: 'Hello everyone! Let me introduce myself',
-    h1: 'I build websites that <em>work</em> and feel good to use.',
+    badge: 'Portfolio Website',
+    h1: 'Muhammad Farid Farhan.',
     ab_eb: 'About me', ab_t: 'From the first idea to a finished website.',
     st1: 'GPA', st2: 'Semester', st3: 'Projects &amp; contests', st4: 'Projects led',
     p3r: 'Result: We only made it to the qualifying round.',

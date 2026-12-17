@@ -17,14 +17,55 @@
     if (!s.querySelector('a:not([hidden])')) s.hidden = true;
   });
 
-  /* ---------- Tema ---------- */
+  /* ---------- Tema (transisi menyapu dari atas kanan ke kiri bawah) ---------- */
   var ti = $('#ti');
   function icon() { ti.textContent = h.getAttribute('data-theme') === 'dark' ? 'light_mode' : 'dark_mode'; }
-  $('#theme').addEventListener('click', function () {
-    var t = h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+
+  function applyTheme(t) {
     h.setAttribute('data-theme', t);
     store('theme', t);
     icon();
+  }
+
+  $('#theme').addEventListener('click', function (e) {
+    var next = h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+
+    // Jika browser tidak mendukung View Transitions atau reduce motion aktif
+    if (!d.startViewTransition || reduce) {
+      applyTheme(next);
+      return;
+    }
+
+    // Titik awal tepat di tombol tema (kanan atas)
+    var rect = this.getBoundingClientRect();
+    var x = rect.left + rect.width / 2;
+    var y = rect.top + rect.height / 2;
+
+    // Hitung radius maksimum sampai sudut kiri bawah layar
+    var endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    var transition = d.startViewTransition(function () {
+      applyTheme(next);
+    });
+
+    transition.ready.then(function () {
+      d.documentElement.animate(
+        {
+          clipPath: [
+            'circle(0px at ' + x + 'px ' + y + 'px)',
+            'circle(' + endRadius + 'px at ' + x + 'px ' + y + 'px)'
+          ]
+        },
+        {
+          duration: 650,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          pseudoElement: '::view-transition-new(root)'
+        }
+      );
+    });
   });
   icon();
 
@@ -56,7 +97,7 @@
     setLang(h.lang === 'id' ? 'en' : 'id', true);
   });
 
-  /* ---------- Animasi geser saat masuk layar (sekali per elemen) ---------- */
+  /* ---------- Animasi geser saat masuk layar ---------- */
   var targets = $$('.rv');
   if (reduce || !('IntersectionObserver' in window)) {
     targets.forEach(function (e) { e.classList.add('in'); });
@@ -69,7 +110,37 @@
     targets.forEach(function (e) { io.observe(e); });
   }
 
-  /* ---------- Form kontak: Formspree, atau mailto kalau belum diisi ---------- */
+  /* ---------- Spotlight metalik di kartu proyek & pendidikan ---------- */
+  if (!reduce && matchMedia('(hover: hover)').matches) {
+    $$('.pc, .ec').forEach(function (card) {
+      card.addEventListener('mousemove', function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+
+    /* Ambient glow yang mengikuti kursor */
+    var glow = d.createElement('div');
+    glow.className = 'cursor-glow';
+    d.body.appendChild(glow);
+    var gx = 0, gy = 0, tx = 0, ty = 0;
+    addEventListener('mousemove', function (e) {
+      tx = e.clientX;
+      ty = e.clientY;
+      glow.style.opacity = '1';
+    });
+    addEventListener('mouseleave', function () { glow.style.opacity = '0'; });
+    (function follow() {
+      gx += (tx - gx) * 0.1;
+      gy += (ty - gy) * 0.1;
+      glow.style.left = gx + 'px';
+      glow.style.top = gy + 'px';
+      raf(follow);
+    })();
+  }
+
+  /* ---------- Form kontak ---------- */
   var cf = $('#cf');
   var endpoint = cf.getAttribute('data-endpoint') || '';
   var msgs = ['fm', 'fo', 'fx'].map(function (id) { return $('#' + id); });
@@ -100,7 +171,7 @@
       .then(function () { btn.disabled = false; });
   });
 
-  /* ---------- Skala otomatis di layar sangat lebar / saat browser di-zoom out ---------- */
+  /* ---------- Skala otomatis saat browser di-zoom out / layar sangat lebar ---------- */
   function fit() {
     var z = Math.min(window.innerWidth / 1920, 6);
     d.body.style.zoom = z < 1.05 ? 1 : z;
@@ -131,17 +202,15 @@
   var hasGsap = !!(window.gsap && window.ScrollTrigger);
   if (hasGsap) gsap.registerPlugin(ScrollTrigger);
 
-  /* Lenis: smooth scroll */
   if (!reduce && window.Lenis) {
-    var lenis = new Lenis({ lerp: 0.1 });
+    var lenis = new Lenis({ lerp: 0.09 });
     if (hasGsap) {
       lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
       gsap.ticker.lagSmoothing(0);
     } else {
-      (function loop(t) { lenis.raf(t); requestAnimationFrame(loop); })(0);
+      (function loop(t) { lenis.raf(t); raf(loop); })(0);
     }
-    // klik menu/anchor: geser halus lewat Lenis
     $$('a[href^="#"]').forEach(function (a) {
       a.addEventListener('click', function (e) {
         var id = a.getAttribute('href');
@@ -150,8 +219,16 @@
         if (target) { e.preventDefault(); lenis.scrollTo(target, { offset: -80 }); }
       });
     });
-    // textarea tetap bisa discroll sendiri
     $$('textarea').forEach(function (t) { t.setAttribute('data-lenis-prevent', ''); });
+  }
+
+  /* Parallax halus pada foto hero */
+  if (hasGsap && !reduce && $('.portrait')) {
+    gsap.to('.portrait', {
+      y: 36,
+      ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+    });
   }
 
   /* Judul muncul per kata saat discroll */
@@ -178,17 +255,16 @@
   function setupHeading(el) {
     if (el._st) { el._st.kill(); el._st = null; }
     var words = splitWords(el);
-    if (el._done) return; // sudah pernah muncul: langsung tampil
+    if (el._done) return;
     gsap.set(words, { yPercent: 110 });
     el._st = ScrollTrigger.create({
       trigger: el, start: 'top 90%', once: true,
       onEnter: function () {
         el._done = true;
-        gsap.to(words, { yPercent: 0, duration: 0.8, ease: 'power3.out', stagger: 0.07 });
+        gsap.to(words, { yPercent: 0, duration: 0.85, ease: 'power3.out', stagger: 0.06 });
       }
     });
   }
-  // dipanggil lagi setelah ganti bahasa (teks judul diganti)
   function reflowHeads() {
     if (!hasGsap || reduce) return;
     heads.forEach(function (el) { if (el.hasAttribute('data-i18n')) setupHeading(el); });
@@ -198,6 +274,6 @@
     addEventListener('load', function () { ScrollTrigger.refresh(); });
   }
 
-  /* ---------- Terapkan bahasa tersimpan (paling akhir) ---------- */
+  /* ---------- Terapkan bahasa tersimpan ---------- */
   if (store('lang') === 'en') setLang('en', false);
 })();
