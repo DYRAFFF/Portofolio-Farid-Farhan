@@ -97,6 +97,29 @@
     setLang(h.lang === 'id' ? 'en' : 'id', true);
   });
 
+  /* ---------- Navbar: efek scroll & active link (Scroll Spy) ---------- */
+  var header = $('.top');
+  var navLinks = $$('nav a[href^="#"]');
+  var sections = navLinks.map(function (a) {
+    return $(a.getAttribute('href'));
+  }).filter(Boolean);
+
+  function updateNav() {
+    if (header) header.classList.toggle('scrolled', window.scrollY > 40);
+
+    var current = '';
+    var y = window.scrollY + 140;
+    sections.forEach(function (sec) {
+      if (y >= sec.offsetTop) current = '#' + sec.id;
+    });
+
+    navLinks.forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('href') === current);
+    });
+  }
+  addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
   /* ---------- Animasi geser saat masuk layar ---------- */
   var targets = $$('.rv');
   if (reduce || !('IntersectionObserver' in window)) {
