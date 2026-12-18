@@ -1,3 +1,5 @@
+/* Teks Bahasa Indonesia ada langsung di index.html (default).
+   File ini berisi terjemahan Inggris, dicocokkan lewat atribut data-i18n. */
 window.I18N = {
   en: {
     title: 'Muhammad Farid Farhan — Notes & Work',
@@ -23,13 +25,15 @@ window.I18N = {
     ch_team: 'Team analysis', ch_trend: 'Social media trends', ch_en: 'English',
     edu_eb: 'Learning path', edu_t: 'Education',
     e1: 'Information Technology', e2: 'Computer &amp; Network Engineering',
+    cert_d: 'Official Skill Badge · Cloud computing, VMs, and GCP infrastructure.',
+    cert_b: 'View Badge',
     pr_eb: 'Work archive', pr_t: 'A few things I’ve built', pr_s: 'Course projects, a competition, and a UI prototype.',
     p1: 'The digital canteen website is an integrated web application that connects students, vendors (stall tenants), and campus admins, complete with a real-time queue display for TV/monitor screens in the canteen area. It is built with Python and the Flask framework on a MySQL database. In this project I served as project lead, deciding the technologies, features, and dashboards the website would offer.',
     p2: 'The digital library website is a full-stack, web-based Digital Library Management Information System that uses Spring Boot as the REST API backend, MySQL as the database, and HTML, CSS, and vanilla JavaScript for the user interface (admins &amp; members). In this project I was the project lead, guiding its progress, and I also worked on the final report.',
     p4: 'A Figma app prototype with innovations that make digital payments easier for students, complete with a spending reminder feature to help them avoid overspending.',
     t3: 'Competition 2026',
     p3: 'My team and I joined GEMASTIK 2026 in the Software Development category, where I served as the app’s UI/UX designer and also wrote the team’s proposal, technical documents, and statement letters.',
-    ask: 'Ask about this project', fig: 'View prototype',
+    ask: 'Ask about this project', fig: 'View prototype', yt_demo: 'Demo Video',
     wr_eb: 'Writing', wr_t: 'Articles I’ve written', wr_d: 'A collection of articles I’ve written on Medium.', wr_b: 'Read on Medium',
     ct_eb: 'Postcard', ct_t: 'Want to work with me?', ct_d: 'Reach me by email or WhatsApp, or leave a note here.',
     f_n: 'Your name', f_e: 'Email', f_m: 'Message', f_s: 'Send message',
