@@ -52,12 +52,13 @@
           class="ms m16">arrow_outward</span></a>
     </div>
   </header>
+  <div class="scroll-progress" id="scroll-progress"></div>
 
   <main id="top">
     <!-- HERO -->
     <section class="ct hero">
       <div class="hero-l">
-        <span class="tag rv"><i class="dot"></i><span data-i18n="badge">Website Portofolio</span></span>
+        <span class="eb rv" data-i18n="badge">UI/UX &amp; Web Development</span>
         <h1 data-i18n="h1">Muhammad Farid Farhan.</h1>
         <p class="lead rv" data-i18n="desc">Saya merupakan mahasiswa beasiswa dari jurusan Teknologi Informasi semester
           6. Saya suka membuat website, merancang mockup UI di Figma, dan menyusun dokumen serta proposal yang rapi.
@@ -75,6 +76,8 @@
           <span>·</span>
           <a href="https://www.linkedin.com/in/farid-farhan-631143391" target="_blank"
             rel="noopener noreferrer">LinkedIn</a>
+          <span>·</span>
+          <span id="jkt-time">JKT --:-- WIB</span>
         </div>
       </div>
 
@@ -129,100 +132,138 @@
       </div>
     </section>
 
-    <!-- PROYEK -->
-    <section class="ct sec" id="proyek">
-      <div class="between wrap sec-h">
-        <div><span class="eb" data-i18n="pr_eb">Arsip Karya</span>
-          <h2 data-i18n="pr_t">Beberapa hal yang pernah saya bangun</h2>
+    <!-- PROYEK (Horizontal Editorial Showcase) -->
+    <section class="work-pin" id="proyek">
+      <div class="work-inner">
+        <div class="ct work-head">
+          <div>
+            <span class="eb" data-i18n="pr_eb">Arsip Karya</span>
+            <h2 data-i18n="pr_t">Selected work</h2>
+          </div>
+          <a class="mono sm work-all" href="https://github.com/DYRAFFF" target="_blank" rel="noopener noreferrer">
+            <span>EXPLORE ALL ON GITHUB</span>
+            <span class="ms m16">north_east</span>
+          </a>
         </div>
-        <p class="mu maxs" data-i18n="pr_s">Proyek kuliah, lomba, dan prototype UI.</p>
-      </div>
 
-      <div class="g12 gp">
-        <article class="s7 pc rv">
-          <div class="media"><span class="ms big">language</span><img src="assets/kantin.jpeg"
-              alt="Tampilan website Kantin-Digital" loading="lazy" decoding="async" onerror="this.remove()"></div>
-          <div class="pc-b">
-            <div class="between wrap"><span class="mono idx">01</span><span class="mono sm mu">Python · Flask ·
-                MySQL</span>
-            </div>
-            <h3>Kantin-Digital</h3>
-            <p class="mu" data-i18n="p1">Website kantin digital merupakan aplikasi web terintegrasi yang menghubungkan
-              Mahasiswa, Penjual (Tenant Lapak), dan Admin Kampus, lengkap dengan Display Antrian Real-Time untuk layar
-              TV/monitor di area kantin. Website ini dibuat dengan bahasa pemrograman Python dan framework Flask dengan
-              database MySQL. Dalam proyek ini saya bertugas sebagai ketua proyek untuk menentukan teknologi yang akan
-              digunakan, fitur, serta dashboard yang akan tersedia pada website ini.</p>
-            <div class="row">
-              <a class="more" href="#kontak"><span data-i18n="ask">Tanya soal proyek ini</span><span
-                  class="ms m16">arrow_forward</span></a>
-              <a class="more" href="https://github.com/DYRAFFF/kantin-digital" target="_blank"
-                rel="noopener noreferrer"><span>GitHub</span><span class="ms m16">north_east</span></a>
-            </div>
-          </div>
-        </article>
+        <div class="work-viewport">
+          <div class="work-track" id="work-track">
 
-        <article class="s5 pc rv rv-r" style="--d:.1s">
-          <div class="media"><span class="ms big">local_library</span><img src="assets/perpus.webp"
-              alt="Tampilan website Perpustakaan-Digital" loading="lazy" decoding="async" onerror="this.remove()"></div>
-          <div class="pc-b">
-            <div class="between wrap"><span class="mono idx">02</span><span class="mono sm mu">Spring Boot ·
-                MySQL</span>
-            </div>
-            <h3>Perpustakaan-Digital</h3>
-            <p class="mu" data-i18n="p2">Website perpustakaan digital merupakan aplikasi Sistem Informasi Manajemen
-              Perpustakaan Digital berbasis web full-stack menggunakan Spring Boot sebagai REST API backend, MySQL
-              sebagai basis data, serta HTML, CSS, dan Vanilla JavaScript untuk antarmuka pengguna (Admin &amp;
-              Anggota). Pada proyek ini saya bertugas sebagai ketua proyek untuk memimpin jalannya proyek ini dan juga
-              bekerja dalam pembuatan laporan akhir dari website ini.</p>
-            <div class="row">
-              <a class="more" href="#kontak"><span data-i18n="ask">Tanya soal proyek ini</span><span
-                  class="ms m16">arrow_forward</span></a>
-              <a class="more" href="https://github.com/DYRAFFF/Perpustakaan-digital" target="_blank"
-                rel="noopener noreferrer"><span>GitHub</span><span class="ms m16">north_east</span></a>
-            </div>
-          </div>
-        </article>
+            <!-- 01: Kantin-Digital -->
+            <article class="work-slide">
+              <div class="work-media">
+                <img src="assets/kantin.jpeg" alt="Tampilan website Kantin-Digital" loading="lazy">
+              </div>
+              <div class="work-info">
+                <span class="mono sm mu work-cat">WEB APPLICATION</span>
+                <h3>Kantin-Digital</h3>
+                <p class="mu" data-i18n="p1">Aplikasi web terintegrasi yang menghubungkan Mahasiswa, Penjual (Tenant
+                  Lapak), dan Admin Kampus, lengkap dengan Display Antrian Real-Time untuk layar monitor di area kantin.
+                </p>
+                <div class="work-meta mono sm">
+                  <div class="wm-row"><span class="mu">ROLE</span><span>Project Lead &amp; Full-Stack</span></div>
+                  <div class="wm-row"><span class="mu">YEAR</span><span>2026</span></div>
+                  <div class="wm-row"><span class="mu">STACK</span><span>Python / Flask / MySQL</span></div>
+                </div>
+                <div class="row">
+                  <a class="pill sm-pill" href="https://github.com/DYRAFFF/kantin-digital" target="_blank"
+                    rel="noopener noreferrer">
+                    <span>GitHub</span><span class="ms m16">north_east</span>
+                  </a>
+                  <a class="more" href="#kontak"><span data-i18n="ask">Tanya soal proyek ini</span><span
+                      class="ms m16">arrow_forward</span></a>
+                </div>
+              </div>
+            </article>
 
-        <article class="s7 pc rv">
-          <div class="media"><span class="ms big">account_balance_wallet</span><img src="assets/BIZIFA%20PAY.jpeg"
-              alt="Tampilan prototype E-Wallet BIZIFA PAY" loading="lazy" decoding="async" onerror="this.remove()">
-          </div>
-          <div class="pc-b">
-            <div class="between wrap"><span class="mono idx">03</span><span class="mono sm mu">Figma · UI/UX ·
-                Prototype</span></div>
-            <h3>Prototype E-Wallet BIZIFA PAY</h3>
-            <p class="mu" data-i18n="p4">Prototype aplikasi di Figma dengan inovasi untuk memudahkan mahasiswa membayar
-              secara digital, dilengkapi fitur pengingat pengeluaran agar tidak boros.</p>
-            <div class="row">
-              <a class="more" href="#kontak"><span data-i18n="ask">Tanya soal proyek ini</span><span
-                  class="ms m16">arrow_forward</span></a>
-              <a class="more"
-                href="https://www.figma.com/design/DPNei6piLXqFMuFYCPTEyG/PROTOTYPE-BIZIFA-PAY?node-id=0-1&t=YvZIbf6Lkl0XyCJx-1"
-                target="_blank" rel="noopener noreferrer"><span data-i18n="fig">Lihat prototype</span><span
-                  class="ms m16">north_east</span></a>
-            </div>
-          </div>
-        </article>
+            <!-- 02: Perpustakaan-Digital -->
+            <article class="work-slide">
+              <div class="work-media">
+                <img src="assets/perpus.webp" alt="Tampilan website Perpustakaan-Digital" loading="lazy">
+              </div>
+              <div class="work-info">
+                <span class="mono sm mu work-cat">LIBRARY MANAGEMENT SYSTEM</span>
+                <h3>Perpustakaan-Digital</h3>
+                <p class="mu" data-i18n="p2">Sistem Informasi Manajemen Perpustakaan Digital berbasis web full-stack
+                  menggunakan REST API backend, basis data relasional, serta antarmuka Admin &amp; Anggota.</p>
+                <div class="work-meta mono sm">
+                  <div class="wm-row"><span class="mu">ROLE</span><span>Project Lead &amp; Technical Writer</span></div>
+                  <div class="wm-row"><span class="mu">YEAR</span><span>2026</span></div>
+                  <div class="wm-row"><span class="mu">STACK</span><span>Spring Boot / MySQL / JavaScript</span></div>
+                </div>
+                <div class="row">
+                  <a class="pill sm-pill" href="https://github.com/DYRAFFF/Perpustakaan-digital" target="_blank"
+                    rel="noopener noreferrer">
+                    <span>GitHub</span><span class="ms m16">north_east</span>
+                  </a>
+                  <a class="more" href="#kontak"><span data-i18n="ask">Tanya soal proyek ini</span><span
+                      class="ms m16">arrow_forward</span></a>
+                </div>
+              </div>
+            </article>
 
-        <article class="s5 pc award rv rv-r" style="--d:.1s">
-          <div class="pc-b">
-            <div class="between wrap"><span class="mono idx">04</span><span class="tag sm-tag" data-i18n="t3">Lomba
-                2026</span></div>
-            <span class="ms trophy">emoji_events</span>
-            <h3>GEMASTIK 2026</h3>
-            <p class="mu" data-i18n="p3">Saya dan tim mengikuti lomba GEMASTIK 2026 di kategori Pengembangan Perangkat
-              Lunak, dan saya bertugas sebagai perancang UI/UX aplikasi, sekaligus menyusun proposal, dokumen teknis,
-              dan surat pernyataan untuk tim.</p>
-            <p class="mono sm mu">UI/UX · Proposal</p>
-            <p class="mono sm res" data-i18n="p3r">Hasil: Kami hanya sampai di Babak Penyisihan.</p>
-            <div class="row">
-              <a class="more" href="#kontak"><span data-i18n="ask">Tanya soal proyek ini</span><span
-                  class="ms m16">arrow_forward</span></a>
-              <a class="more" href="https://youtu.be/Dip3k0HAL2o" target="_blank" rel="noopener noreferrer"><span
-                  data-i18n="yt_demo">Video Demo</span><span class="ms m16">play_circle</span></a>
-            </div>
+            <!-- 03: BIZIFA PAY -->
+            <article class="work-slide">
+              <div class="work-media">
+                <img src="assets/BIZIFA%20PAY.jpeg" alt="Tampilan prototype E-Wallet BIZIFA PAY" loading="lazy">
+              </div>
+              <div class="work-info">
+                <span class="mono sm mu work-cat">UI/UX &amp; MOBILE PROTOTYPE</span>
+                <h3>BIZIFA PAY</h3>
+                <p class="mu" data-i18n="p4">Prototype aplikasi e-wallet di Figma dengan inovasi pembayaran digital
+                  mahasiswa, dilengkapi fitur pengingat pengeluaran agar lebih terkontrol.</p>
+                <div class="work-meta mono sm">
+                  <div class="wm-row"><span class="mu">ROLE</span><span>UI/UX Designer</span></div>
+                  <div class="wm-row"><span class="mu">YEAR</span><span>2026</span></div>
+                  <div class="wm-row"><span class="mu">STACK</span><span>Figma / Prototyping / Design System</span>
+                  </div>
+                </div>
+                <div class="row">
+                  <a class="pill sm-pill"
+                    href="https://www.figma.com/design/DPNei6piLXqFMuFYCPTEyG/PROTOTYPE-BIZIFA-PAY?node-id=0-1&t=YvZIbf6Lkl0XyCJx-1"
+                    target="_blank" rel="noopener noreferrer">
+                    <span data-i18n="fig">Lihat prototype</span><span class="ms m16">north_east</span>
+                  </a>
+                  <a class="more" href="#kontak"><span data-i18n="ask">Tanya soal proyek ini</span><span
+                      class="ms m16">arrow_forward</span></a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 04: GEMASTIK 2026 (AksaraNetra) -->
+            <article class="work-slide">
+              <div class="work-media">
+                <img src="assets/gemastik.jpeg" alt="AksaraNetra - GEMASTIK XIX 2026 Cyber University" loading="lazy">
+              </div>
+              <div class="work-info">
+                <span class="mono sm mu work-cat">GEMASTIK XIX 2026 · DIVISI VIII PENGEMBANGAN PERANGKAT LUNAK</span>
+                <h3>AksaraNetra (GEMASTIK 2026)</h3>
+                <p class="mu" data-i18n="p3">Aplikasi web audit dan perbaikan aksesibilitas otomatis yang dirancang
+                  khusus untuk membantu pengguna tunanetra membaca halaman publik dengan screen reader dan keyboard.</p>
+                <div class="work-meta mono sm">
+                  <div class="wm-row"><span class="mu">TEAM</span><span>Cyber Gemash (Farid, Rafi, Dimas)</span></div>
+                  <div class="wm-row"><span class="mu">ROLE</span><span>UI/UX Designer &amp; Proposal Writer</span>
+                  </div>
+                  <div class="wm-row"><span class="mu">RESULT</span><span>Babak Penyisihan</span></div>
+                </div>
+                <div class="row">
+                  <a class="pill sm-pill" href="https://youtu.be/Dip3k0HAL2o" target="_blank" rel="noopener noreferrer">
+                    <span data-i18n="yt_demo">Video Demo</span><span class="ms m16">play_circle</span>
+                  </a>
+                  <a class="more" href="#kontak"><span data-i18n="ask">Tanya soal proyek ini</span><span
+                      class="ms m16">arrow_forward</span></a>
+                </div>
+              </div>
+            </article>
+
           </div>
-        </article>
+        </div>
+
+        <div class="ct work-foot mono sm">
+          <span class="mu">SCROLL</span>
+          <div class="work-bar"><i id="work-bar-fill"></i></div>
+          <span id="work-counter">01 / 04</span>
+        </div>
       </div>
     </section>
 

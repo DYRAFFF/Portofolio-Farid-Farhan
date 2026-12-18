@@ -334,4 +334,87 @@
 
   /* ---------- Terapkan bahasa tersimpan ---------- */
   if (store('lang') === 'en') setLang('en', false);
+
+  /* ---------- 1. Jam Lokal Jakarta (Real-Time WIB) ---------- */
+  var timeEl = $('#jkt-time');
+  function updateClock() {
+    if (!timeEl) return;
+    var now = new Date();
+    var jkt = now.toLocaleTimeString('id-ID', {
+      timeZone: 'Asia/Jakarta',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    }).replace('.', ':');
+    timeEl.textContent = 'JKT ' + jkt + ' WIB';
+  }
+  updateClock();
+  setInterval(updateClock, 30000);
+
+  /* ---------- 2. Scroll Progress Bar ---------- */
+  var progressBar = $('#scroll-progress');
+  if (progressBar) {
+    addEventListener('scroll', function () {
+      var h = document.documentElement;
+      var pct = (window.scrollY / (h.scrollHeight - h.clientHeight)) * 100;
+      progressBar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+    }, { passive: true });
+  }
+
+  /* ---------- 3. GSAP: Staggered Hero Reveal & Parallax ---------- */
+  if (window.gsap && !reduce) {
+    // Parallax halus pada gambar proyek & foto profil
+    if (window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+      $$('.media img, .portrait img').forEach(function (img) {
+        gsap.fromTo(img,
+          { yPercent: -5 },
+          {
+            yPercent: 5,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: img.parentElement,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true
+            }
+          }
+        );
+      });
+    }
+  }
+
+  /* ---------- 4. GSAP: Horizontal Scroll Showcase (#proyek) ---------- */
+  var workTrack = $('#work-track');
+  var workBar = $('#work-bar-fill');
+  var workCounter = $('#work-counter');
+  var workSlides = $$('.work-slide');
+
+  if (workTrack && window.gsap && window.ScrollTrigger && !reduce && window.innerWidth >= 900) {
+    var totalSlides = workSlides.length;
+    var scrollDist = function () {
+      return Math.max(0, workTrack.scrollWidth - window.innerWidth + 120);
+    };
+
+    gsap.to(workTrack, {
+      x: function () { return -scrollDist(); },
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.work-pin',
+        pin: true,
+        scrub: 0.8,
+        invalidateOnRefresh: true,
+        end: function () { return '+=' + scrollDist(); },
+        onUpdate: function (self) {
+          if (workBar) {
+            workBar.style.transform = 'scaleX(' + (0.12 + self.progress * 0.88) + ')';
+          }
+          if (workCounter) {
+            var idx = Math.min(totalSlides, Math.floor(self.progress * totalSlides) + 1);
+            workCounter.textContent = ('0' + idx).slice(-2) + ' / ' + ('0' + totalSlides).slice(-2);
+          }
+        }
+      }
+    });
+  }
 })();
