@@ -97,7 +97,7 @@
     setLang(h.lang === 'id' ? 'en' : 'id', true);
   });
 
-  /* ---------- Navbar: efek scroll & active link (Scroll Spy) ---------- */
+  /* ---------- Navbar: efek scroll & active link (Scroll Spy akurat) ---------- */
   var header = $('.top');
   var navLinks = $$('nav a[href^="#"]');
   var sections = navLinks.map(function (a) {
@@ -108,9 +108,14 @@
     if (header) header.classList.toggle('scrolled', window.scrollY > 40);
 
     var current = '';
-    var y = window.scrollY + 140;
+    var triggerLine = window.innerHeight * 0.35; // Garis patokan 35% dari atas layar
+
     sections.forEach(function (sec) {
-      if (y >= sec.offsetTop) current = '#' + sec.id;
+      var rect = sec.getBoundingClientRect();
+      // Jika bagian atas section sudah melewati garis patokan & bagian bawahnya belum lewat ke atas
+      if (rect.top <= triggerLine && rect.bottom > 100) {
+        current = '#' + sec.id;
+      }
     });
 
     navLinks.forEach(function (a) {

@@ -9,7 +9,7 @@ window.I18N = {
     ab_eb: 'About me', ab_t: 'From the first idea to a finished website.',
     st1: 'GPA', st2: 'Semester', st3: 'Projects &amp; contests', st4: 'Projects led',
     p3r: 'Result: Qualifying Round.',
-    desc: 'I’m a scholarship student majoring in Information Technology, currently in my 6th semester. I enjoy building websites, designing UI mockups in Figma, and writing tidy documents and proposals.',
+    desc: 'I’m a scholarship student majoring in Information Technology, currently in my 5th semester. I enjoy building websites, designing UI mockups in Figma, and writing tidy documents and proposals.',
     cta1: 'See my work', cta2: 'Contact me', cta3: 'Download CV',
     n1l: 'Quick note',
     n1: 'I’m 20 and studying at Universitas Siber Indonesia with a GPA of 3.97. Looking for an internship or job opportunity. Open to both WFH and WFO in the Jakarta area.',
