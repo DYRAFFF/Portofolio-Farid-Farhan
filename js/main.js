@@ -1,272 +1,140 @@
 (function () {
   'use strict';
-  var d = document, h = d.documentElement;
-  var $ = function (s) { return d.querySelector(s); };
-  var $$ = function (s) { return [].slice.call(d.querySelectorAll(s)); };
+
+  var d = document;
+  var h = d.documentElement;
+  var $ = function (s, ctx) { return (ctx || d).querySelector(s); };
+  var $$ = function (s, ctx) { return [].slice.call((ctx || d).querySelectorAll(s)); };
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var raf = window.requestAnimationFrame;
+  var hasGsap = !!(window.gsap && window.ScrollTrigger);
+  if (hasGsap) gsap.registerPlugin(ScrollTrigger);
 
   function store(k, v) {
-    try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { }
+    try {
+      if (v === undefined) return localStorage.getItem(k);
+      localStorage.setItem(k, v);
+    } catch (e) { }
     return null;
   }
 
-  /* ---------- Sembunyikan link yang masih "GANTI-..." ---------- */
+  /* ---------- Optional sections hiding if placeholder links remain ---------- */
   $$('a[href*="GANTI-"]').forEach(function (a) { a.hidden = true; });
   $$('[data-opt]').forEach(function (s) {
     if (!s.querySelector('a:not([hidden])')) s.hidden = true;
   });
 
-  /* ---------- Tema (transisi menyapu dari atas kanan ke kiri bawah) ---------- */
-  var ti = $('#ti');
-  function icon() { ti.textContent = h.getAttribute('data-theme') === 'dark' ? 'light_mode' : 'dark_mode'; }
-
-  function applyTheme(t) {
-    h.setAttribute('data-theme', t);
-    store('theme', t);
-    icon();
-  }
-
-  $('#theme').addEventListener('click', function (e) {
-    var next = h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-
-    // Jika browser tidak mendukung View Transitions atau reduce motion aktif
-    if (!d.startViewTransition || reduce) {
-      applyTheme(next);
-      return;
-    }
-
-    // Titik awal tepat di tombol tema (kanan atas)
-    var rect = this.getBoundingClientRect();
-    var x = rect.left + rect.width / 2;
-    var y = rect.top + rect.height / 2;
-
-    // Hitung radius maksimum sampai sudut kiri bawah layar
-    var endRadius = Math.hypot(
-      Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y)
-    );
-
-    var transition = d.startViewTransition(function () {
-      applyTheme(next);
-    });
-
-    transition.ready.then(function () {
-      d.documentElement.animate(
-        {
-          clipPath: [
-            'circle(0px at ' + x + 'px ' + y + 'px)',
-            'circle(' + endRadius + 'px at ' + x + 'px ' + y + 'px)'
-          ]
-        },
-        {
-          duration: 650,
-          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-          pseudoElement: '::view-transition-new(root)'
-        }
-      );
-    });
+  /* ---------- Cache original Indonesian HTML for i18n BEFORE text splitting ---------- */
+  var i18nEls = $$('[data-i18n]');
+  i18nEls.forEach(function (el) {
+    el.setAttribute('data-id', el.innerHTML);
   });
-  icon();
-
-  /* ---------- Bahasa (ID default di HTML, EN di i18n.js) ---------- */
-  var els = $$('[data-i18n]');
-  els.forEach(function (e) { e.setAttribute('data-id', e.innerHTML); });
   var idTitle = d.title;
 
-  function swap(l) {
-    els.forEach(function (e) {
-      var t = l === 'en' ? window.I18N.en[e.getAttribute('data-i18n')] : e.getAttribute('data-id');
-      if (t != null) e.innerHTML = t;
-    });
-    d.title = l === 'en' ? window.I18N.en.title : idTitle;
-    h.lang = l;
-    store('lang', l);
-    if (typeof reflowHeads === 'function') reflowHeads();
-  }
-  function setLang(l, animate) {
-    if (!animate || reduce) { swap(l); return; }
-    els.forEach(function (e) { e.classList.add('sw-out'); });
-    setTimeout(function () {
-      swap(l);
-      els.forEach(function (e) { e.classList.remove('sw-out'); e.classList.add('sw-in'); });
-      raf(function () { raf(function () { els.forEach(function (e) { e.classList.remove('sw-in'); }); }); });
-    }, 150);
-  }
-  $('#lang').addEventListener('click', function () {
-    setLang(h.lang === 'id' ? 'en' : 'id', true);
-  });
+  /* ---------- 1. Staggered Vertical Rolling Text ---------- */
+  function splitRolling(el) {
+    var target = el.querySelector('[data-i18n]') || el;
+    var text = (target.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!text) return;
+    el.setAttribute('aria-label', text);
+    target.textContent = '';
 
-  /* ---------- Navbar: efek scroll & active link (Scroll Spy akurat) ---------- */
-  var header = $('.top');
-  var navLinks = $$('nav a[href^="#"]');
-  var sections = navLinks.map(function (a) {
-    return $(a.getAttribute('href'));
-  }).filter(Boolean);
+    var idx = 0;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      if (ch === ' ') {
+        var sp = d.createElement('span');
+        sp.className = 'rt-space';
+        sp.setAttribute('aria-hidden', 'true');
+        sp.innerHTML = '&nbsp;';
+        target.appendChild(sp);
+      } else {
+        var wrap = d.createElement('span');
+        wrap.className = 'rt-char';
+        wrap.setAttribute('aria-hidden', 'true');
+        wrap.style.setProperty('--i', idx++);
 
-  function updateNav() {
-    if (header) header.classList.toggle('scrolled', window.scrollY > 40);
+        var top = d.createElement('span');
+        top.className = 'rt-top';
+        top.textContent = ch;
 
-    var current = '';
-    var triggerLine = window.innerHeight * 0.35; // Garis patokan 35% dari atas layar
+        var bot = d.createElement('span');
+        bot.className = 'rt-bot';
+        bot.textContent = ch;
 
-    sections.forEach(function (sec) {
-      var rect = sec.getBoundingClientRect();
-      // Jika bagian atas section sudah melewati garis patokan & bagian bawahnya belum lewat ke atas
-      if (rect.top <= triggerLine && rect.bottom > 100) {
-        current = '#' + sec.id;
+        wrap.appendChild(top);
+        wrap.appendChild(bot);
+        target.appendChild(wrap);
       }
-    });
-
-    navLinks.forEach(function (a) {
-      a.classList.toggle('active', a.getAttribute('href') === current);
-    });
-  }
-  addEventListener('scroll', updateNav, { passive: true });
-  updateNav();
-
-  /* ---------- Animasi geser saat masuk layar ---------- */
-  var targets = $$('.rv');
-  if (reduce || !('IntersectionObserver' in window)) {
-    targets.forEach(function (e) { e.classList.add('in'); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    targets.forEach(function (e) { io.observe(e); });
+    }
   }
 
-  /* ---------- Spotlight metalik di kartu proyek & pendidikan ---------- */
-  /* ---------- Spotlight metalik di kartu proyek & pendidikan ---------- */
-  if (!reduce && matchMedia('(hover: hover)').matches) {
-    $$('.pc, .ec').forEach(function (card) {
-      card.addEventListener('mousemove', function (e) {
-        var r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      });
-    });
-
-    /* Ambient glow + Magnetic Cursor Ring */
-    var glow = d.createElement('div');
-    glow.className = 'cursor-glow';
-    d.body.appendChild(glow);
-
-    var ring = d.createElement('div');
-    ring.className = 'c-ring';
-    ring.innerHTML = '<span>VIEW</span>';
-    d.body.appendChild(ring);
-
-    var gx = 0, gy = 0, rx = 0, ry = 0, tx = 0, ty = 0;
-
-    addEventListener('mousemove', function (e) {
-      tx = e.clientX;
-      ty = e.clientY;
-      glow.style.opacity = '1';
-      ring.classList.add('on');
-    });
-
-    addEventListener('mouseleave', function () {
-      glow.style.opacity = '0';
-      ring.classList.remove('on');
-    });
-
-    // Reaksi saat hover elemen interaktif & kartu proyek
-    $$('a, button, .chip, input, textarea').forEach(function (el) {
-      el.addEventListener('mouseenter', function () { ring.classList.add('is-hover'); });
-      el.addEventListener('mouseleave', function () { ring.classList.remove('is-hover'); });
-    });
-
-    $$('.pc').forEach(function (card) {
-      card.addEventListener('mouseenter', function () {
-        ring.classList.remove('is-hover');
-        ring.classList.add('is-view');
-      });
-      card.addEventListener('mouseleave', function () {
-        ring.classList.remove('is-view');
-      });
-    });
-
-    (function follow() {
-      gx += (tx - gx) * 0.08;
-      gy += (ty - gy) * 0.08;
-      rx += (tx - rx) * 0.16;
-      ry += (ty - ry) * 0.16;
-      glow.style.left = gx + 'px';
-      glow.style.top = gy + 'px';
-      ring.style.left = rx + 'px';
-      ring.style.top = ry + 'px';
-      raf(follow);
-    })();
+  function initRollingTexts() {
+    if (reduce) return;
+    $$('.rolling-text').forEach(splitRolling);
   }
 
-  /* ---------- Form kontak ---------- */
-  var cf = $('#cf');
-  var endpoint = cf.getAttribute('data-endpoint') || '';
-  var msgs = ['fm', 'fo', 'fx'].map(function (id) { return $('#' + id); });
-  function show(id) { msgs.forEach(function (m) { m.hidden = m.id !== id; }); }
+  /* ---------- 2. Word-by-Word Scroll Scrub (Editorial Intro) ---------- */
+  var introScrubST = null;
 
-  cf.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var f = cf.elements;
-    var name = f.n.value.trim(), email = f.e.value.trim(), msg = f.m.value.trim();
+  function initWordScrub() {
+    var el = $('#intro-scrub');
+    if (!el) return;
+    if (introScrubST) {
+      introScrubST.kill();
+      introScrubST = null;
+    }
 
-    if (!endpoint || endpoint.indexOf('GANTI-') > -1) {
-      show('fm');
-      location.href = 'mailto:farid.farhan2019@gmail.com?subject=' +
-        encodeURIComponent('Portofolio: ' + name) +
-        '&body=' + encodeURIComponent(msg + '\n\n' + name + ' (' + email + ')');
+    // Wrap text nodes into word spans while preserving <span class="accent">
+    (function walk(node) {
+      [].slice.call(node.childNodes).forEach(function (child) {
+        if (child.nodeType === 3) {
+          var frag = d.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(d.createTextNode(part));
+              return;
+            }
+            var w = d.createElement('span');
+            w.className = 'scrub-word';
+            w.textContent = part;
+            frag.appendChild(w);
+          });
+          child.parentNode.replaceChild(frag, child);
+        } else if (child.nodeType === 1 && !child.classList.contains('scrub-word')) {
+          walk(child);
+        }
+      });
+    })(el);
+
+    var words = $$('.scrub-word', el);
+    if (!words.length) return;
+
+    if (reduce || !hasGsap) {
+      words.forEach(function (w) { w.style.opacity = '1'; });
       return;
     }
 
-    var btn = cf.querySelector('button[type=submit]');
-    btn.disabled = true;
-    fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ name: name, email: email, message: msg })
-    })
-      .then(function (r) { if (!r.ok) throw new Error('gagal'); show('fo'); cf.reset(); })
-      .catch(function () { show('fx'); })
-      .then(function () { btn.disabled = false; });
-  });
-
-  /* ---------- Skala otomatis saat browser di-zoom out / layar sangat lebar ---------- */
-  function fit() {
-    var z = Math.min(window.innerWidth / 1920, 6);
-    d.body.style.zoom = z < 1.05 ? 1 : z;
-    if (window.ScrollTrigger) ScrollTrigger.refresh();
+    gsap.set(words, { opacity: 0.16 });
+    var tw = gsap.to(words, {
+      opacity: 1,
+      ease: 'none',
+      stagger: 0.05,
+      scrollTrigger: {
+        trigger: el,
+        start: 'top 84%',
+        end: 'bottom 46%',
+        scrub: 0.55
+      }
+    });
+    introScrubST = tw.scrollTrigger;
   }
-  fit();
-  addEventListener('resize', fit);
 
-  /* ---------- Hitung naik pada angka statistik ---------- */
-  $$('[data-count]').forEach(function (el) {
-    var to = parseFloat(el.getAttribute('data-count')), dec = +el.getAttribute('data-dec') || 0;
-    var fmt = function (v) { return v.toFixed(dec).replace('.', ','); };
-    if (reduce || !('IntersectionObserver' in window)) { el.textContent = fmt(to); return; }
-    el.textContent = fmt(0);
-    var o = new IntersectionObserver(function (en) {
-      if (!en[0].isIntersecting) return;
-      o.disconnect();
-      var t0 = performance.now();
-      (function step(t) {
-        var p = Math.min((t - t0) / 1400, 1), v = to * (1 - Math.pow(1 - p, 3));
-        el.textContent = fmt(v);
-        if (p < 1) raf(step);
-      })(t0);
-    }, { threshold: 0.6 });
-    o.observe(el);
-  });
-
-  /* ---------- GSAP + ScrollTrigger + Lenis ---------- */
-  var hasGsap = !!(window.gsap && window.ScrollTrigger);
-  if (hasGsap) gsap.registerPlugin(ScrollTrigger);
-
+  /* ---------- 3. Lenis Smooth Scroll + Smart Anchor Navigation ---------- */
+  var lenis = null;
   if (!reduce && window.Lenis) {
-    var lenis = new Lenis({ lerp: 0.09 });
+    lenis = new Lenis({ lerp: 0.085, smoothWheel: true });
     if (hasGsap) {
       lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
@@ -274,78 +142,581 @@
     } else {
       (function loop(t) { lenis.raf(t); raf(loop); })(0);
     }
-    $$('a[href^="#"]').forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        var id = a.getAttribute('href');
-        if (id === '#top') { e.preventDefault(); lenis.scrollTo(0); return; }
-        var target = id.length > 1 ? $(id) : null;
-        if (target) { e.preventDefault(); lenis.scrollTo(target, { offset: -80 }); }
-      });
-    });
     $$('textarea').forEach(function (t) { t.setAttribute('data-lenis-prevent', ''); });
   }
 
-  /* Parallax halus pada foto hero */
-  if (hasGsap && !reduce && $('.portrait')) {
-    gsap.to('.portrait', {
-      y: 36,
-      ease: 'none',
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
-    });
+  function scrollToTarget(href) {
+    var footer = $('#kontak');
+    var targetY = 0;
+
+    if (href === '#top') {
+      targetY = 0;
+    } else if (href === '#kontak' && footer && getComputedStyle(footer).position === 'sticky') {
+      targetY = d.documentElement.scrollHeight - window.innerHeight;
+    } else {
+      var targetEl = href && href.length > 1 ? $(href) : null;
+      if (!targetEl) return;
+      if (lenis) {
+        lenis.scrollTo(targetEl, { offset: -16 });
+        return;
+      }
+      targetEl.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      return;
+    }
+
+    if (lenis) {
+      lenis.scrollTo(targetY);
+    } else {
+      window.scrollTo({ top: targetY, behavior: reduce ? 'auto' : 'smooth' });
+    }
   }
 
-  /* Judul muncul per kata saat discroll */
-  var heads = $$('h1, h2');
-  function splitWords(el) {
-    (function walk(node) {
-      [].slice.call(node.childNodes).forEach(function (n) {
-        if (n.nodeType === 3) {
-          var frag = d.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(function (p) {
-            if (!p) return;
-            if (/^\s+$/.test(p)) { frag.appendChild(d.createTextNode(p)); return; }
-            var w = d.createElement('span'), i = d.createElement('span');
-            w.className = 'wd'; i.className = 'wi'; i.textContent = p;
-            w.appendChild(i); frag.appendChild(w);
-          });
-          n.parentNode.replaceChild(frag, n);
-        } else if (n.nodeType === 1) { walk(n); }
-      });
-    })(el);
-    el.classList.add('sp');
-    return el.querySelectorAll('.wi');
+  /* ---------- 4. Floating 3-Zone Logo & Glassmorphic Quick Menu ---------- */
+  var floatWrap = $('#floating-logo');
+  var floatBtn = $('#floating-logo-btn');
+  var floatTip = $('#floating-logo-tip');
+  var quickMenu = $('#quick-menu');
+  var currentZone = 'hero';
+
+  function setQuickMenu(open) {
+    if (!floatWrap) return;
+    floatWrap.classList.toggle('is-open', open);
+    if (floatBtn) floatBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (quickMenu) quickMenu.setAttribute('aria-hidden', open ? 'false' : 'true');
+    updateFloatTip();
   }
-  function setupHeading(el) {
-    if (el._st) { el._st.kill(); el._st = null; }
-    var words = splitWords(el);
-    if (el._done) return;
-    gsap.set(words, { yPercent: 110 });
-    el._st = ScrollTrigger.create({
-      trigger: el, start: 'top 90%', once: true,
-      onEnter: function () {
-        el._done = true;
-        gsap.to(words, { yPercent: 0, duration: 0.85, ease: 'power3.out', stagger: 0.06 });
+
+  function updateFloatTip() {
+    if (!floatTip) return;
+    if (floatWrap.classList.contains('is-open')) {
+      floatTip.textContent = 'CLOSE';
+    } else if (currentZone === 'hero') {
+      floatTip.textContent = 'HOME';
+    } else if (currentZone === 'footer') {
+      floatTip.textContent = 'TOP';
+    } else {
+      floatTip.textContent = 'MENU';
+    }
+  }
+
+  if (floatBtn) {
+    floatBtn.addEventListener('click', function () {
+      if (currentZone === 'hero' || currentZone === 'footer') {
+        setQuickMenu(false);
+        scrollToTarget('#top');
+      } else {
+        setQuickMenu(!floatWrap.classList.contains('is-open'));
       }
     });
   }
-  function reflowHeads() {
-    if (!hasGsap || reduce) return;
-    heads.forEach(function (el) { if (el.hasAttribute('data-i18n')) setupHeading(el); });
-  }
-  if (hasGsap && !reduce) {
-    heads.forEach(setupHeading);
-    addEventListener('load', function () { ScrollTrigger.refresh(); });
+
+  d.addEventListener('click', function (e) {
+    if (floatWrap && floatWrap.classList.contains('is-open') && !floatWrap.contains(e.target)) {
+      setQuickMenu(false);
+    }
+  });
+
+  d.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      setQuickMenu(false);
+      setMobileDrawer(false);
+    }
+  });
+
+  /* ---------- 5. Mobile Fullscreen Drawer ---------- */
+  var mobToggle = $('#mobile-toggle');
+  var mobDrawer = $('#mobile-drawer');
+
+  function setMobileDrawer(open) {
+    if (!mobToggle || !mobDrawer) return;
+    mobToggle.classList.toggle('is-open', open);
+    mobDrawer.classList.toggle('is-open', open);
+    mobToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    mobDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+    d.body.classList.toggle('menu-open', open);
+    if (lenis) {
+      if (open) lenis.stop();
+      else lenis.start();
+    }
   }
 
-  /* ---------- Terapkan bahasa tersimpan ---------- */
-  if (store('lang') === 'en') setLang('en', false);
+  if (mobToggle) {
+    mobToggle.addEventListener('click', function () {
+      setMobileDrawer(!mobDrawer.classList.contains('is-open'));
+    });
+  }
 
-  /* ---------- 1. Jam Lokal Jakarta (Real-Time WIB) ---------- */
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var href = a.getAttribute('href');
+      if (!href || href === '#') return;
+      e.preventDefault();
+      setQuickMenu(false);
+      setMobileDrawer(false);
+      scrollToTarget(href);
+    });
+  });
+
+  /* ---------- 6. Scroll Listener: Progress Bar, Hero Culling, 3-Zone Floating Logo & Nav Spy ---------- */
+  var progressBar = $('#scroll-progress');
+  var heroEl = $('.hero');
+  var quickLinks = $$('.quick-nav a[href^="#"]');
+  var spySections = quickLinks.map(function (a) { return $(a.getAttribute('href')); }).filter(Boolean);
+
+  function onScroll() {
+    var y = window.scrollY;
+    var vh = window.innerHeight;
+    var maxScroll = Math.max(1, d.documentElement.scrollHeight - vh);
+
+    // Progress bar
+    if (progressBar) {
+      var pct = Math.min(100, Math.max(0, (y / maxScroll) * 100));
+      progressBar.style.width = pct + '%';
+    }
+
+    // Hero visibility culling when completely covered by .layout__main (desktop sticky mode)
+    if (heroEl && window.innerWidth >= 960) {
+      heroEl.style.visibility = y > heroEl.offsetHeight + 80 ? 'hidden' : 'visible';
+    } else if (heroEl) {
+      heroEl.style.visibility = 'visible';
+    }
+
+    // Floating Logo 3 zones
+    if (floatWrap) {
+      var nextZone = 'floating';
+      if (y < vh * 0.58) {
+        nextZone = 'hero';
+      } else if (y >= maxScroll - 220) {
+        nextZone = 'footer';
+      }
+
+      if (nextZone !== currentZone) {
+        currentZone = nextZone;
+        floatWrap.classList.remove('is-hero', 'is-floating', 'is-footer');
+        floatWrap.classList.add('is-' + currentZone);
+        if (currentZone !== 'floating') setQuickMenu(false);
+        updateFloatTip();
+      }
+    }
+
+    // Quick Menu active section spy
+    var activeId = '#top';
+    var triggerY = vh * 0.4;
+    if (y >= maxScroll - 140) {
+      activeId = '#kontak';
+    } else {
+      spySections.forEach(function (sec) {
+        if (sec.id === 'kontak') return;
+        var rect = sec.getBoundingClientRect();
+        if (rect.top <= triggerY && rect.bottom > 80) {
+          activeId = '#' + sec.id;
+        }
+      });
+    }
+    quickLinks.forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('href') === activeId);
+    });
+  }
+
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- 7. Theme Toggle (View Transitions Circular Sweep) ---------- */
+  var themeIcons = $$('.js-theme-icon');
+
+  function syncThemeIcons() {
+    var isDark = h.getAttribute('data-theme') !== 'light';
+    themeIcons.forEach(function (ic) {
+      ic.textContent = isDark ? 'light_mode' : 'dark_mode';
+    });
+  }
+
+  function applyTheme(next) {
+    h.setAttribute('data-theme', next);
+    store('theme', next);
+    syncThemeIcons();
+  }
+
+  $$('.js-theme-toggle').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var next = h.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      if (!d.startViewTransition || reduce) {
+        applyTheme(next);
+        return;
+      }
+
+      var rect = btn.getBoundingClientRect();
+      var x = rect.left + rect.width / 2;
+      var y = rect.top + rect.height / 2;
+      var endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+
+      var tr = d.startViewTransition(function () {
+        applyTheme(next);
+      });
+
+      tr.ready.then(function () {
+        d.documentElement.animate(
+          {
+            clipPath: [
+              'circle(0px at ' + x + 'px ' + y + 'px)',
+              'circle(' + endRadius + 'px at ' + x + 'px ' + y + 'px)'
+            ]
+          },
+          {
+            duration: 620,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            pseudoElement: '::view-transition-new(root)'
+          }
+        );
+      });
+    });
+  });
+  syncThemeIcons();
+
+  /* ---------- 8. Bilingual Language Switch (ID / EN) ---------- */
+  function swapLang(lang) {
+    i18nEls.forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      var val = lang === 'en' && window.I18N && window.I18N.en[key] != null
+        ? window.I18N.en[key]
+        : el.getAttribute('data-id');
+      if (val != null) el.innerHTML = val;
+    });
+
+    d.title = lang === 'en' && window.I18N ? window.I18N.en.title : idTitle;
+    h.lang = lang;
+    store('lang', lang);
+
+    // Keep GPA formatted consistently as 3.97/4.00
+    var gpaEl = $('[data-count="3.97"]');
+    if (gpaEl) {
+      gpaEl.textContent = '3.97/4.00';
+    }
+
+    initRollingTexts();
+    initWordScrub();
+    if (hasGsap) ScrollTrigger.refresh();
+  }
+
+  function setLang(lang, animate) {
+    if (!animate || reduce) {
+      swapLang(lang);
+      return;
+    }
+    i18nEls.forEach(function (el) { el.classList.add('sw-out'); });
+    setTimeout(function () {
+      swapLang(lang);
+      i18nEls.forEach(function (el) { el.classList.remove('sw-out'); });
+    }, 150);
+  }
+
+  $$('.js-lang-toggle').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      setLang(h.lang === 'id' ? 'en' : 'id', true);
+    });
+  });
+
+  /* ---------- 9. Scroll-Pinned Featured Work Switcher (#proyek) ---------- */
+  var workItems = $$('.work-item');
+  var workTabs = $$('.work-tab');
+  var workCounter = $('#work-counter');
+  var workBar = $('#work-bar-fill');
+  var activeWorkIdx = 0;
+  var workST = null;
+
+  function setWorkSlide(idx) {
+    idx = Math.max(0, Math.min(workItems.length - 1, idx));
+    if (idx === activeWorkIdx && workItems[idx] && workItems[idx].classList.contains('is-active')) {
+      return;
+    }
+    activeWorkIdx = idx;
+    workItems.forEach(function (item, i) {
+      item.classList.toggle('is-active', i === idx);
+    });
+    workTabs.forEach(function (tab, i) {
+      tab.classList.toggle('is-active', i === idx);
+      tab.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+    });
+    if (workCounter) {
+      workCounter.textContent = '0' + (idx + 1) + ' / 0' + workItems.length;
+    }
+    if (workBar) {
+      workBar.style.transform = 'scaleX(' + ((idx + 1) / workItems.length) + ')';
+    }
+  }
+
+  if (workItems.length && hasGsap && !reduce && window.innerWidth >= 960) {
+    workST = ScrollTrigger.create({
+      trigger: '#work-pin',
+      pin: true,
+      scrub: 0.4,
+      start: 'top top',
+      end: '+=' + (workItems.length * 68) + '%',
+      invalidateOnRefresh: true,
+      onUpdate: function (self) {
+        var idx = Math.min(workItems.length - 1, Math.floor(self.progress * workItems.length));
+        setWorkSlide(idx);
+      }
+    });
+  }
+
+  workTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var idx = parseInt(tab.getAttribute('data-work-idx'), 10) || 0;
+      setWorkSlide(idx);
+      if (workST && lenis) {
+        var span = workST.end - workST.start;
+        var dest = workST.start + ((idx + 0.15) / workItems.length) * span;
+        lenis.scrollTo(dest);
+      }
+    });
+  });
+
+  /* ---------- 10. Scroll-Pinned Auto-Expanding Services Accordion (#keahlian) ---------- */
+  var serviceRows = $$('.service-row');
+  var activeSvcIdx = 0;
+  var manualOverrideUntil = 0;
+
+  function openServiceRow(idx) {
+    idx = Math.max(0, Math.min(serviceRows.length - 1, idx));
+    activeSvcIdx = idx;
+    serviceRows.forEach(function (row, i) {
+      var open = i === idx;
+      row.classList.toggle('is-open', open);
+      var btn = $('.service-row__head', row);
+      if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  serviceRows.forEach(function (row, idx) {
+    var head = $('.service-row__head', row);
+    if (!head) return;
+    head.addEventListener('click', function () {
+      manualOverrideUntil = Date.now() + 1800;
+      if (row.classList.contains('is-open')) {
+        row.classList.remove('is-open');
+        head.setAttribute('aria-expanded', 'false');
+      } else {
+        openServiceRow(idx);
+      }
+    });
+  });
+
+  if (serviceRows.length && hasGsap && !reduce && window.innerWidth >= 960) {
+    ScrollTrigger.create({
+      trigger: '#services-pin',
+      pin: true,
+      scrub: 0.4,
+      start: 'top top',
+      end: '+=' + (serviceRows.length * 36) + '%',
+      invalidateOnRefresh: true,
+      onUpdate: function (self) {
+        if (Date.now() < manualOverrideUntil) return;
+        var idx = Math.min(serviceRows.length - 1, Math.floor(self.progress * serviceRows.length));
+        if (idx !== activeSvcIdx) openServiceRow(idx);
+      }
+    });
+  }
+
+  /* Cursor-Following Floating Preview Card on Services Rows */
+  var svcPreview = $('#svc-preview');
+  var svcPreviewImg1 = $('#svc-preview-img-1');
+  var svcPreviewImg2 = $('#svc-preview-img-2');
+  var svcPreviewCap = $('#svc-preview-cap');
+
+  if (svcPreview && !reduce && matchMedia('(hover: hover)').matches && window.innerWidth >= 960) {
+    var px = 0, py = 0, ptx = 0, pty = 0, previewActive = false;
+
+    serviceRows.forEach(function (row) {
+      row.addEventListener('mouseenter', function () {
+        var raw = (row.getAttribute('data-preview') || '').trim();
+        if (!raw) {
+          previewActive = false;
+          svcPreview.classList.remove('is-visible');
+          return;
+        }
+        var srcs = raw.split('|').map(function (s) { return s.trim(); }).filter(Boolean);
+        var cap = row.getAttribute('data-preview-cap') || '';
+
+        if (svcPreviewImg1 && srcs[0]) svcPreviewImg1.src = srcs[0];
+        if (srcs.length > 1 && svcPreviewImg2) {
+          svcPreviewImg2.src = srcs[1];
+          svcPreviewImg2.hidden = false;
+          svcPreview.classList.add('is-dual');
+        } else if (svcPreviewImg2) {
+          svcPreviewImg2.hidden = true;
+          svcPreview.classList.remove('is-dual');
+        }
+
+        if (svcPreviewCap) svcPreviewCap.textContent = cap;
+        previewActive = true;
+        svcPreview.classList.add('is-visible');
+      });
+      row.addEventListener('mouseleave', function () {
+        previewActive = false;
+        svcPreview.classList.remove('is-visible');
+      });
+      row.addEventListener('mousemove', function (e) {
+        var halfW = svcPreview.classList.contains('is-dual') ? 210 : 150;
+        ptx = Math.min(window.innerWidth - halfW, e.clientX + halfW + 15);
+        pty = Math.max(115, Math.min(window.innerHeight - 115, e.clientY - 24));
+      });
+    });
+
+    (function trackPreview() {
+      if (previewActive) {
+        px += (ptx - px) * 0.14;
+        py += (pty - py) * 0.14;
+        svcPreview.style.left = px + 'px';
+        svcPreview.style.top = py + 'px';
+      }
+      raf(trackPreview);
+    })();
+  }
+
+  /* Copy Email Button in Footer */
+  var copyBtn = $('#copy-email-btn');
+  if (copyBtn) {
+    var copyTimer = null;
+    copyBtn.addEventListener('click', function () {
+      var addr = copyBtn.getAttribute('data-email') || 'farid.farhan2019@gmail.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).catch(function () { });
+      }
+      copyBtn.classList.add('is-copied');
+      copyBtn.textContent = h.lang === 'en' ? 'COPIED' : 'TERSALIN';
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () {
+        copyBtn.classList.remove('is-copied');
+        copyBtn.textContent = h.lang === 'en' ? 'COPY' : 'SALIN';
+      }, 1800);
+    });
+  }
+
+  /* ---------- 11. Reveal Observer (.rv) & Stats Count-Up ---------- */
+  var rvEls = $$('.rv');
+  if (reduce || !('IntersectionObserver' in window)) {
+    rvEls.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var rvIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('in');
+          rvIo.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    rvEls.forEach(function (el) { rvIo.observe(el); });
+  }
+
+  $$('[data-count]').forEach(function (el) {
+    var to = parseFloat(el.getAttribute('data-count'));
+    var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+    var pad = parseInt(el.getAttribute('data-pad') || '0', 10);
+    var suffix = el.getAttribute('data-suffix') || '';
+
+    function formatVal(v) {
+      var str = dec > 0 ? v.toFixed(dec) : String(Math.round(v));
+      if (pad > 0 && dec === 0) {
+        while (str.length < pad) str = '0' + str;
+      }
+      return str + suffix;
+    }
+
+    if (reduce || !('IntersectionObserver' in window)) {
+      el.textContent = formatVal(to);
+      return;
+    }
+
+    el.textContent = formatVal(0);
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      io.disconnect();
+      var t0 = performance.now();
+      (function step(now) {
+        var p = Math.min((now - t0) / 1250, 1);
+        var val = to * (1 - Math.pow(1 - p, 3));
+        el.textContent = formatVal(val);
+        if (p < 1) raf(step);
+      })(t0);
+    }, { threshold: 0.5 });
+    io.observe(el);
+  });
+
+  /* ---------- 12. Adaptive Dual-Layer Custom Cursor ---------- */
+  if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches && window.innerWidth >= 960) {
+    h.classList.add('has-custom-cursor');
+
+    var ring = d.createElement('div');
+    ring.className = 'cc-ring';
+    var dot = d.createElement('div');
+    dot.className = 'cc-dot';
+    var label = d.createElement('div');
+    label.className = 'cc-label';
+
+    d.body.appendChild(ring);
+    d.body.appendChild(dot);
+    d.body.appendChild(label);
+
+    var mx = -100, my = -100, rx = -100, ry = -100;
+
+    addEventListener('mousemove', function (e) {
+      mx = e.clientX;
+      my = e.clientY;
+      dot.style.left = mx + 'px';
+      dot.style.top = my + 'px';
+      ring.classList.add('on');
+      dot.classList.add('on');
+
+      var labeled = e.target.closest('[data-cursor]');
+      var interactive = e.target.closest('a, button, input, textarea, .tech-badge');
+
+      if (labeled) {
+        label.textContent = labeled.getAttribute('data-cursor');
+        label.classList.add('on');
+        ring.classList.add('is-label');
+        ring.classList.remove('is-link');
+        dot.classList.add('is-label');
+      } else if (interactive) {
+        label.classList.remove('on');
+        ring.classList.remove('is-label');
+        ring.classList.add('is-link');
+        dot.classList.remove('is-label');
+      } else {
+        label.classList.remove('on');
+        ring.classList.remove('is-label', 'is-link');
+        dot.classList.remove('is-label');
+      }
+    }, { passive: true });
+
+    addEventListener('mousedown', function () { ring.classList.add('is-pressed'); });
+    addEventListener('mouseup', function () { ring.classList.remove('is-pressed'); });
+    d.addEventListener('mouseleave', function () {
+      ring.classList.remove('on');
+      dot.classList.remove('on');
+      label.classList.remove('on');
+    });
+
+    (function cursorLoop() {
+      rx += (mx - rx) * 0.16;
+      ry += (my - ry) * 0.16;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      label.style.left = rx + 'px';
+      label.style.top = ry + 'px';
+      raf(cursorLoop);
+    })();
+  }
+
+  /* ---------- 13. Real-Time Jakarta Clock ---------- */
   var timeEl = $('#jkt-time');
   function updateClock() {
     if (!timeEl) return;
-    var now = new Date();
-    var jkt = now.toLocaleTimeString('id-ID', {
+    var jkt = new Date().toLocaleTimeString('id-ID', {
       timeZone: 'Asia/Jakarta',
       hour: '2-digit',
       minute: '2-digit',
@@ -356,70 +727,129 @@
   updateClock();
   setInterval(updateClock, 30000);
 
-  /* ---------- 2. Scroll Progress Bar ---------- */
-  var progressBar = $('#scroll-progress');
-  if (progressBar) {
-    addEventListener('scroll', function () {
-      var h = document.documentElement;
-      var pct = (window.scrollY / (h.scrollHeight - h.clientHeight)) * 100;
-      progressBar.style.width = Math.min(100, Math.max(0, pct)) + '%';
-    }, { passive: true });
+  /* ---------- 14. Formspree Contact Form ---------- */
+  var cf = $('#cf');
+  if (cf) {
+    var endpoint = cf.getAttribute('data-endpoint') || '';
+    var msgs = ['fm', 'fo', 'fx'].map(function (id) { return $('#' + id); }).filter(Boolean);
+    function showMsg(id) {
+      msgs.forEach(function (m) { m.hidden = m.id !== id; });
+    }
+
+    cf.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = cf.elements;
+      var name = f.n.value.trim();
+      var email = f.e.value.trim();
+      var msg = f.m.value.trim();
+
+      if (!endpoint || endpoint.indexOf('GANTI-') > -1) {
+        showMsg('fm');
+        location.href = 'mailto:farid.farhan2019@gmail.com?subject=' +
+          encodeURIComponent('Portofolio: ' + name) +
+          '&body=' + encodeURIComponent(msg + '\n\n' + name + ' (' + email + ')');
+        return;
+      }
+
+      var btn = cf.querySelector('button[type="submit"]');
+      if (btn) btn.disabled = true;
+
+      fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ name: name, email: email, message: msg })
+      })
+        .then(function (r) {
+          if (!r.ok) throw new Error('failed');
+          showMsg('fo');
+          cf.reset();
+        })
+        .catch(function () {
+          showMsg('fx');
+        })
+        .then(function () {
+          if (btn) btn.disabled = false;
+        });
+    });
   }
 
-  /* ---------- 3. GSAP: Staggered Hero Reveal & Parallax ---------- */
-  if (window.gsap && !reduce) {
-    // Parallax halus pada gambar proyek & foto profil
-    if (window.ScrollTrigger) {
-      gsap.registerPlugin(ScrollTrigger);
-      $$('.media img, .portrait img').forEach(function (img) {
-        gsap.fromTo(img,
-          { yPercent: -5 },
-          {
-            yPercent: 5,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: img.parentElement,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: true
-            }
-          }
-        );
-      });
+  /* ---------- 15. Preloader + Hero Entrance Choreography ---------- */
+  function playHeroEntrance() {
+    if (!hasGsap || reduce) return;
+    gsap.from('.hero__line', {
+      yPercent: 45,
+      opacity: 0,
+      duration: 0.9,
+      stagger: 0.09,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity'
+    });
+    gsap.from('.hero-portrait', {
+      y: 28,
+      opacity: 0,
+      duration: 1,
+      delay: 0.15,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity'
+    });
+  }
+
+  function runPreloader() {
+    var loader = $('#page-loader');
+    var wall = $('.page-loader__wall');
+    var countEl = $('#loader-count');
+
+    if (!loader || reduce) {
+      if (loader) loader.classList.add('is-done');
+      return;
+    }
+
+    d.body.classList.add('is-loading');
+    var finished = false;
+
+    function finishLoader() {
+      if (finished) return;
+      finished = true;
+      loader.classList.add('is-done');
+      d.body.classList.remove('is-loading');
+      playHeroEntrance();
+      if (hasGsap) ScrollTrigger.refresh();
+    }
+
+    // Fail-safe so loader never blocks
+    setTimeout(finishLoader, 2400);
+
+    if (hasGsap) {
+      var counter = { val: 0 };
+      var tl = gsap.timeline({ onComplete: finishLoader });
+      tl.to(counter, {
+        val: 100,
+        duration: 0.8,
+        ease: 'power2.inOut',
+        onUpdate: function () {
+          var n = Math.round(counter.val);
+          if (countEl) countEl.textContent = (n < 10 ? '0' : '') + n + '%';
+        }
+      })
+        .fromTo(wall, { yPercent: 100 }, { yPercent: 0, duration: 0.42, ease: 'power3.inOut' }, '-=0.1')
+        .to(loader, { yPercent: -100, duration: 0.58, ease: 'power3.inOut' }, '-=0.08');
+    } else {
+      if (countEl) countEl.textContent = '100%';
+      setTimeout(finishLoader, 450);
     }
   }
 
-  /* ---------- 4. GSAP: Horizontal Scroll Showcase (#proyek) ---------- */
-  var workTrack = $('#work-track');
-  var workBar = $('#work-bar-fill');
-  var workCounter = $('#work-counter');
-  var workSlides = $$('.work-slide');
-
-  if (workTrack && window.gsap && window.ScrollTrigger && !reduce && window.innerWidth >= 900) {
-    var totalSlides = workSlides.length;
-    var scrollDist = function () {
-      return Math.max(0, workTrack.scrollWidth - window.innerWidth + 120);
-    };
-
-    gsap.to(workTrack, {
-      x: function () { return -scrollDist(); },
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '.work-pin',
-        pin: true,
-        scrub: 0.8,
-        invalidateOnRefresh: true,
-        end: function () { return '+=' + scrollDist(); },
-        onUpdate: function (self) {
-          if (workBar) {
-            workBar.style.transform = 'scaleX(' + (0.12 + self.progress * 0.88) + ')';
-          }
-          if (workCounter) {
-            var idx = Math.min(totalSlides, Math.floor(self.progress * totalSlides) + 1);
-            workCounter.textContent = ('0' + idx).slice(-2) + ' / ' + ('0' + totalSlides).slice(-2);
-          }
-        }
-      }
-    });
+  /* ---------- Boot ---------- */
+  if (store('lang') === 'en') {
+    swapLang('en');
+  } else {
+    initRollingTexts();
+    initWordScrub();
   }
+
+  runPreloader();
+
+  addEventListener('load', function () {
+    if (hasGsap) ScrollTrigger.refresh();
+  });
 })();

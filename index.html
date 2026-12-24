@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
-  <title>Muhammad Farid Farhan — Catatan &amp; Karya</title>
+  <title>Muhammad Farid Farhan — UI/UX &amp; Web Developer</title>
   <meta name="description"
-    content="Portofolio Muhammad Farid Farhan, mahasiswa Teknologi Informasi semester 5 di bidang UI/UX dan web. Terbuka untuk magang dan kerja.">
+    content="Portofolio Muhammad Farid Farhan, mahasiswa beasiswa Teknologi Informasi semester 5 di bidang UI/UX, Web Development, dan Technical Writing. Terbuka untuk magang dan kerja.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Muhammad Farid Farhan — Portofolio UI/UX &amp; Web">
   <meta property="og:description"
-    content="Mahasiswa Teknologi Informasi semester 5 (UI/UX &amp; web). Terbuka untuk magang dan kerja.">
+    content="Mahasiswa Teknologi Informasi semester 5 (UI/UX &amp; Web). Terbuka untuk magang dan kerja.">
   <meta property="og:url" content="https://dyrafff.github.io/Portofolio-Farid-Farhan/">
   <meta property="og:image" content="https://dyrafff.github.io/Portofolio-Farid-Farhan/assets/og-banner.jpeg">
   <meta property="og:image:width" content="1200">
@@ -18,442 +18,877 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://dyrafff.github.io/Portofolio-Farid-Farhan/assets/og-banner.jpeg">
   <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23050507'/%3E%3Ctext x='32' y='42' font-size='22' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%23f3f5f8'%3EMFF%3C/text%3E%3C/svg%3E">
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c0b0a'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23ff4d2e' stroke-width='3'/%3E%3Ctext x='32' y='42' font-size='26' font-family='Impact,Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%23f5f1eb'%3EFF.%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"
     rel="stylesheet">
   <link
     href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
     rel="stylesheet">
-  <script>try { var t = localStorage.getItem('theme') || 'dark'; document.documentElement.setAttribute('data-theme', t) } catch (e) { document.documentElement.setAttribute('data-theme', 'dark') }</script>
+  <script>
+    try {
+      var t = localStorage.getItem('theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  </script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-  <div class="fx" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="gr"></i></div>
+  <!-- ==================== PRELOADER ==================== -->
+  <div class="page-loader" id="page-loader" aria-hidden="true">
+    <div class="page-loader__wall"></div>
+    <div class="page-loader__inner">
+      <div class="page-loader__center">
+        <div class="page-loader__flip">
+          <svg class="brand-mark brand-mark--lg" viewBox="0 0 88 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 44V8H38M10 25H32" stroke="currentColor" stroke-width="6.5" stroke-linecap="square" />
+            <path d="M44 44V8H72M44 25H66" stroke="currentColor" stroke-width="6.5" stroke-linecap="square" />
+            <rect x="74" y="37" width="8" height="8" fill="var(--accent)" />
+          </svg>
+        </div>
+      </div>
+      <div class="page-loader__bar">
+        <div class="page-loader__meta mono">
+          <span>MUHAMMAD FARID FARHAN</span>
+          <span>PORTFOLIO · JKT 2026</span>
+        </div>
+        <div class="page-loader__count display" id="loader-count">00%</div>
+      </div>
+    </div>
+  </div>
 
-  <header class="ct top">
-    <a class="logo" href="#top">farid farhan<span>.</span></a>
-    <nav aria-label="Navigasi / Navigation">
-      <a href="#tentang" data-i18n="n_about">tentang</a>
-      <a href="#proyek" data-i18n="n_projects">karya</a>
-      <a href="#keahlian" data-i18n="n_skills">keahlian</a>
-      <a href="#pendidikan" data-i18n="n_edu">belajar</a>
-      <a href="#kontak" data-i18n="n_contact">kontak</a>
+  <!-- ==================== SCROLL PROGRESS ==================== -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ==================== FLOATING 3D-TILT LOGO & QUICK MENU ==================== -->
+  <div class="floating-logo is-hero" id="floating-logo">
+    <div class="floating-logo__menu" id="quick-menu" aria-hidden="true">
+      <nav class="quick-nav" aria-label="Navigasi Cepat / Quick Navigation">
+        <a href="#top" class="rolling-text" data-i18n="n_home">BERANDA</a>
+        <a href="#tentang" class="rolling-text" data-i18n="n_about">TENTANG</a>
+        <a href="#proyek" class="rolling-text" data-i18n="n_projects">KARYA</a>
+        <a href="#keahlian" class="rolling-text" data-i18n="n_skills">KEAHLIAN</a>
+        <a href="#pendidikan" class="rolling-text" data-i18n="n_edu">BELAJAR</a>
+        <a href="#kontak" class="rolling-text" data-i18n="n_contact">KONTAK</a>
+      </nav>
+      <div class="quick-tools">
+        <button type="button" class="pill-tool mono js-lang-toggle" aria-label="Ganti bahasa / Switch language">
+          <span class="li">ID</span> / <span class="le">EN</span>
+        </button>
+        <button type="button" class="pill-tool js-theme-toggle" aria-label="Ubah tema / Toggle theme">
+          <span class="ms js-theme-icon">light_mode</span>
+        </button>
+      </div>
+    </div>
+
+    <button type="button" class="floating-logo__trigger" id="floating-logo-btn"
+      aria-label="Buka menu cepat / Open quick menu" aria-expanded="false">
+      <span class="floating-logo__tip mono" id="floating-logo-tip">HOME</span>
+      <span class="floating-logo__stage">
+        <svg class="brand-mark" viewBox="0 0 88 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M10 44V8H38M10 25H32" stroke="currentColor" stroke-width="6.5" stroke-linecap="square" />
+          <path d="M44 44V8H72M44 25H66" stroke="currentColor" stroke-width="6.5" stroke-linecap="square" />
+          <rect x="74" y="37" width="8" height="8" fill="var(--accent)" />
+        </svg>
+      </span>
+    </button>
+  </div>
+
+  <!-- ==================== MOBILE TOP SCRIM & FULLSCREEN MENU ==================== -->
+  <div class="mobile-scrim" aria-hidden="true"></div>
+  <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Menu" aria-expanded="false">
+    <span></span>
+    <span></span>
+  </button>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <nav class="mobile-drawer__nav" aria-label="Navigasi Mobile">
+      <a href="#top" class="display" data-i18n="n_home">BERANDA</a>
+      <a href="#tentang" class="display" data-i18n="n_about">TENTANG</a>
+      <a href="#proyek" class="display" data-i18n="n_projects">KARYA</a>
+      <a href="#keahlian" class="display" data-i18n="n_skills">KEAHLIAN</a>
+      <a href="#pendidikan" class="display" data-i18n="n_edu">BELAJAR</a>
+      <a href="#kontak" class="display" data-i18n="n_contact">KONTAK</a>
     </nav>
-    <div class="tools">
-      <button type="button" class="sq mono" id="lang" aria-label="Ganti bahasa / Switch language"><span
-          class="li">ID</span> / <span class="le">EN</span></button>
-      <button type="button" class="sq" id="theme" aria-label="Ubah tema / Toggle theme"><span class="ms"
-          id="ti">dark_mode</span></button>
-      <a class="pill sm-pill" href="#kontak"><span data-i18n="cta2">Hubungi saya</span><span
-          class="ms m16">arrow_outward</span></a>
+    <div class="mobile-drawer__tools">
+      <button type="button" class="pill-tool mono js-lang-toggle" aria-label="Switch language">
+        <span class="li">ID</span> / <span class="le">EN</span>
+      </button>
+      <button type="button" class="pill-tool js-theme-toggle" aria-label="Toggle theme">
+        <span class="ms js-theme-icon">light_mode</span>
+      </button>
+    </div>
+    <p class="mobile-drawer__foot mono">MUHAMMAD FARID FARHAN · JAKARTA</p>
+  </div>
+
+  <!-- ==================== DESKTOP HEADER OVER HERO ==================== -->
+  <header class="site-header" id="site-header">
+    <a class="site-header__slot" href="#top" aria-label="Muhammad Farid Farhan — Beranda">
+      <span class="sr-only">Muhammad Farid Farhan</span>
+    </a>
+
+    <div class="site-header__right">
+      <nav class="site-nav" aria-label="Navigasi Utama / Main Navigation">
+        <a href="#tentang" class="display rolling-text" data-i18n="n_about">TENTANG</a>
+        <a href="#proyek" class="display rolling-text" data-i18n="n_projects">KARYA</a>
+        <a href="#keahlian" class="display rolling-text" data-i18n="n_skills">KEAHLIAN</a>
+        <a href="#pendidikan" class="display rolling-text" data-i18n="n_edu">BELAJAR</a>
+        <a href="#kontak" class="display rolling-text" data-i18n="n_contact">KONTAK</a>
+      </nav>
+      <div class="header-tools">
+        <button type="button" class="pill-tool mono js-lang-toggle" id="lang"
+          aria-label="Ganti bahasa / Switch language">
+          <span class="li">ID</span> / <span class="le">EN</span>
+        </button>
+        <button type="button" class="pill-tool js-theme-toggle" id="theme" aria-label="Ubah tema / Toggle theme">
+          <span class="ms js-theme-icon" id="ti">light_mode</span>
+        </button>
+      </div>
     </div>
   </header>
-  <div class="scroll-progress" id="scroll-progress"></div>
 
-  <main id="top">
-    <!-- HERO -->
-    <section class="ct hero">
-      <div class="hero-l">
-        <span class="eb rv" data-i18n="badge">UI/UX &amp; Web Development</span>
-        <h1 data-i18n="h1">Muhammad Farid Farhan.</h1>
-        <p class="lead rv" data-i18n="desc">Saya merupakan mahasiswa beasiswa dari jurusan Teknologi Informasi semester
-          5. Saya suka membuat website, merancang mockup UI di Figma, dan menyusun dokumen serta proposal yang rapi.
-        </p>
-        <div class="row rv" style="--d:.1s">
-          <a class="pill" href="#proyek"><span data-i18n="cta1">Lihat karya saya</span><span
-              class="ms m16">arrow_downward</span></a>
-          <a class="pill ghost" href="assets/CV Muhammad Farid Farhan.pdf" target="_blank"
-            rel="noopener noreferrer"><span data-i18n="cta3">Lihat
-              CV</span><span class="ms m16">open_in_new</span></a>
+  <!-- ==================== PAGE LAYOUT (STICKY CURTAIN ARCHITECTURE) ==================== -->
+  <div class="layout">
+
+    <!-- LAYER 1: STICKY HERO CURTAIN BASE -->
+    <section class="hero" id="top" aria-label="Hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="hero__inner gutter">
+        <div class="hero__left">
+          <div class="hero__identity">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="heading-label" data-i18n="hero_id">MUHAMMAD FARID FARHAN · TERBUKA UNTUK MAGANG</span>
+          </div>
+
+          <h1 class="hero__title display"
+            aria-label="Muhammad Farid Farhan — UI/UX Designer, Web Developer, Technical Writer">
+            <span class="hero__line" data-i18n="hl1">UI/UX DESIGNER</span>
+            <span class="hero__line" data-i18n="hl2">WEB DEVELOPER</span>
+            <span class="hero__line" data-i18n="hl3">TECHNICAL WRITER</span>
+          </h1>
+
+          <p class="hero__lead" data-i18n="desc">
+            Mahasiswa beasiswa Teknologi Informasi semester 5. Suka membuat website, merancang UI di Figma, dan menyusun
+            dokumen serta proposal yang rapi.
+          </p>
+
+          <div class="hero__actions">
+            <a class="pill-btn pill-btn--primary" href="#proyek" data-cursor="EXPLORE">
+              <span class="btn-dot" aria-hidden="true"></span>
+              <span class="rolling-text" data-i18n="cta1">LIHAT KARYA</span>
+            </a>
+            <a class="pill-btn pill-btn--ghost" href="assets/CV Muhammad Farid Farhan.pdf" target="_blank"
+              rel="noopener noreferrer" data-cursor="PDF">
+              <span class="rolling-text" data-i18n="cta3">LIHAT CV</span>
+              <span class="ms m16">description</span>
+            </a>
+          </div>
         </div>
-        <div class="hero-contact mono rv" style="--d:.15s">
+
+        <div class="hero__right">
+          <figure class="hero-portrait" data-cursor="FARID">
+            <div class="hero-portrait__glow" aria-hidden="true"></div>
+            <div class="hero-portrait__frame">
+              <span class="hero-portrait__ini display" aria-hidden="true">MFF</span>
+              <img src="assets/profile.jpeg" alt="Foto Muhammad Farid Farhan" onerror="this.remove()">
+            </div>
+            <figcaption class="hero-portrait__cap mono">
+              <span>MUHAMMAD FARID FARHAN</span>
+              <span>GPA 3.97/4.00 · JKT</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="hero__bottom gutter mono">
+        <div class="hero__links">
           <a href="mailto:farid.farhan2019@gmail.com">farid.farhan2019@gmail.com</a>
-          <span>·</span>
+          <span class="sep">/</span>
           <a href="https://wa.me/6285946522332" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          <span>·</span>
+          <span class="sep">/</span>
           <a href="https://www.linkedin.com/in/farid-farhan-631143391" target="_blank"
             rel="noopener noreferrer">LinkedIn</a>
-          <span>·</span>
+          <span class="sep">/</span>
+          <a href="https://github.com/DYRAFFF" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <div class="hero__meta">
           <span id="jkt-time">JKT --:-- WIB</span>
-        </div>
-      </div>
-
-      <div class="hero-r rv rv-r" style="--d:.15s">
-        <figure class="portrait">
-          <div class="pic"><span class="ini">MF</span><img src="assets/profile.jpeg" alt="Foto Muhammad Farid Farhan"
-              onerror="this.remove()"></div>
-          <figcaption class="mono"><span>Muhammad Farid Farhan</span><span>JKT · ID</span></figcaption>
-        </figure>
-        <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
-          <defs>
-            <path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"></path>
-          </defs>
-          <circle cx="60" cy="60" r="58" class="seal-bg"></circle>
-          <text class="seal-t">
-            <textPath href="#circ" textLength="282" lengthAdjust="spacing">OPEN FOR INTERNSHIP ✦ TERBUKA UNTUK MAGANG ✦
-            </textPath>
-          </text>
-          <text x="60" y="68" text-anchor="middle" class="seal-c">2026</text>
-        </svg>
-      </div>
-    </section>
-
-    <!-- MARQUEE -->
-    <div class="marq" aria-hidden="true">
-      <div class="marq-in">
-        <span>UI/UX Design ✦ Web Development ✦ Flask ✦ Spring Boot ✦ Figma ✦ MySQL ✦ Technical Writing ✦ </span>
-        <span>UI/UX Design ✦ Web Development ✦ Flask ✦ Spring Boot ✦ Figma ✦ MySQL ✦ Technical Writing ✦ </span>
-      </div>
-    </div>
-
-    <!-- TENTANG / STATS -->
-    <section class="ct sec about" id="tentang">
-      <div class="g12">
-        <div class="s5">
-          <span class="eb" data-i18n="ab_eb">Tentang saya</span>
-          <h2 data-i18n="ab_t">Dari ide awal sampai website yang jadi.</h2>
-        </div>
-        <div class="s7 stack">
-          <p class="big-p rv" data-i18n="n1">Usia 20 tahun, kuliah di Universitas Siber Indonesia dengan IPK 3,97.
-            Sedang
-            mencari kesempatan magang atau kerja. Bersedia WFH maupun WFO di wilayah Jakarta.</p>
-          <div class="stats">
-            <div class="stat rv"><b data-count="3.97" data-dec="2">3,97</b><span data-i18n="st1">IPK</span></div>
-            <div class="stat rv" style="--d:.07s"><b data-count="5">5</b><span data-i18n="st2">Semester</span></div>
-            <div class="stat rv" style="--d:.14s"><b data-count="4">4</b><span data-i18n="st3">Proyek &amp; lomba</span>
-            </div>
-            <div class="stat rv" style="--d:.21s"><b data-count="2">2</b><span data-i18n="st4">Proyek dipimpin</span>
-            </div>
-          </div>
+          <span class="sep">·</span>
+          <span class="scroll-cue">
+            <span class="scroll-cue__bar" aria-hidden="true"></span>
+            <span data-i18n="scroll_cue">SCROLL</span>
+          </span>
         </div>
       </div>
     </section>
 
-    <!-- PROYEK (Horizontal Editorial Showcase) -->
-    <section class="work-pin" id="proyek">
-      <div class="work-inner">
-        <div class="ct work-head">
-          <div>
-            <span class="eb" data-i18n="pr_eb">Arsip Karya</span>
-            <h2 data-i18n="pr_t">Selected work</h2>
+    <!-- LAYER 2: MAIN CONTENT CURTAIN (SLIDES OVER HERO & REVEALS STICKY FOOTER) -->
+    <main class="layout__main" id="main-content">
+
+      <!-- SECTION: EDITORIAL INTRO (WORD-BY-WORD SCROLL SCRUB) -->
+      <section class="intro gutter" id="tentang" aria-label="Tentang Saya">
+        <span class="heading-label" data-i18n="ab_eb">TENTANG SAYA</span>
+        <p class="intro__text" id="intro-scrub" data-i18n="intro_big">
+          Usia 20 tahun, kuliah TI semester 5 di <span class="accent">Universitas Siber Indonesia</span> (<span
+            class="accent">IPK 3.97/4.00</span>). Fokus di <span class="accent">UI/UX &amp; web</span>, sedang mencari magang
+          atau kerja di <span class="accent">Jakarta</span> (WFH/WFO).
+        </p>
+        <a class="editorial-link display" href="assets/CV Muhammad Farid Farhan.pdf" target="_blank"
+          rel="noopener noreferrer" data-cursor="PDF">
+          <span class="rolling-text" data-i18n="ab_cta">UNDUH CV LENGKAP</span>
+          <span class="ms">description</span>
+        </a>
+      </section>
+
+      <!-- SECTION: GIANT OUTLINED MARQUEE + STACK BADGES -->
+      <section class="works-marquee" aria-label="Teknologi dan Karya">
+        <div class="outlined-marquee" aria-hidden="true">
+          <div class="outlined-marquee__track">
+            <span class="outlined-marquee__text display">WORKS © &nbsp; KARYA © &nbsp; DESIGN &amp; CODE © &nbsp;</span>
+            <span class="outlined-marquee__text display">WORKS © &nbsp; KARYA © &nbsp; DESIGN &amp; CODE © &nbsp;</span>
           </div>
-          <a class="mono sm work-all" href="https://github.com/DYRAFFF" target="_blank" rel="noopener noreferrer">
-            <span>EXPLORE ALL ON GITHUB</span>
-            <span class="ms m16">north_east</span>
+        </div>
+
+        <div class="badge-marquees" aria-label="Teknologi dan Perangkat">
+          <!-- Row 1: Left (Web, Backend, Database & Design) -->
+          <div class="badge-marquee badge-marquee--left">
+            <div class="badge-marquee__track">
+              <div class="badge-group">
+                <div class="tech-badge" data-cursor="PYTHON" aria-label="Python">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" loading="lazy">
+                </div>
+                <div class="tech-badge" data-cursor="FLASK" aria-label="Flask">
+                  <img class="is-dark-ink" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flask/flask-original.svg" alt="Flask" loading="lazy">
+                </div>
+                <div class="tech-badge" data-cursor="JAVA" aria-label="Java">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java" loading="lazy">
+                </div>
+                <div class="tech-badge" data-cursor="SPRING BOOT" aria-label="Spring Boot">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg" alt="Spring Boot" loading="lazy">
+                </div>
+                <div class="tech-badge" data-cursor="JAVASCRIPT" aria-label="JavaScript">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript" loading="lazy">
+                </div>
+                <div class="tech-badge" data-cursor="MYSQL" aria-label="MySQL">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="MySQL" loading="lazy">
+                </div>
+                <div class="tech-badge" data-cursor="FIGMA" aria-label="Figma">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" alt="Figma" loading="lazy">
+                </div>
+                <div class="tech-badge" data-cursor="GITHUB" aria-label="GitHub">
+                  <img class="is-dark-ink" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="GitHub" loading="lazy">
+                </div>
+              </div>
+              <div class="badge-group" aria-hidden="true">
+                <div class="tech-badge" data-cursor="PYTHON">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" loading="lazy">
+                </div>
+                <div class="tech-badge" data-cursor="FLASK">
+                  <img class="is-dark-ink" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flask/flask-original.svg" alt="" loading="lazy">
+                </div>
+                <div class="tech-badge" data-cursor="JAVA">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="" loading="lazy">
+                </div>
+                <div class="tech-badge" data-cursor="SPRING BOOT">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg" alt="" loading="lazy">
+                </div>
+                <div class="tech-badge" data-cursor="JAVASCRIPT">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" loading="lazy">
+                </div>
+                <div class="tech-badge" data-cursor="MYSQL">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="" loading="lazy">
+                </div>
+                <div class="tech-badge" data-cursor="FIGMA">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" alt="" loading="lazy">
+                </div>
+                <div class="tech-badge" data-cursor="GITHUB">
+                  <img class="is-dark-ink" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="" loading="lazy">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: Right (Tools, Cloud, Networking & Writing) -->
+          <div class="badge-marquee badge-marquee--right">
+            <div class="badge-marquee__track">
+              <div class="badge-group">
+                <div class="tech-badge" data-cursor="HTML5" aria-label="HTML5">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5" loading="lazy">
+                </div>
+                <div class="tech-badge" data-cursor="CSS3" aria-label="CSS3">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS3" loading="lazy">
+                </div>
+                <div class="tech-badge" data-cursor="GIT" aria-label="Git">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git" loading="lazy">
+                </div>
+                <div class="tech-badge" data-cursor="VS CODE" aria-label="VS Code">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" alt="VS Code" loading="lazy">
+                </div>
+                <div class="tech-badge" data-cursor="GOOGLE CLOUD" aria-label="Google Cloud">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/googlecloud/googlecloud-original.svg" alt="Google Cloud" loading="lazy">
+                </div>
+                <div class="tech-badge" data-cursor="CISCO" aria-label="Cisco Packet Tracer">
+                  <svg class="tech-svg tech-svg--cisco" viewBox="0 0 64 36" fill="currentColor" aria-hidden="true">
+                    <rect x="2" y="15" width="4" height="10" rx="2" />
+                    <rect x="9" y="10" width="4" height="20" rx="2" />
+                    <rect x="16" y="4" width="4" height="28" rx="2" />
+                    <rect x="23" y="10" width="4" height="20" rx="2" />
+                    <rect x="30" y="15" width="4" height="10" rx="2" />
+                    <rect x="37" y="10" width="4" height="20" rx="2" />
+                    <rect x="44" y="4" width="4" height="28" rx="2" />
+                    <rect x="51" y="10" width="4" height="20" rx="2" />
+                    <rect x="58" y="15" width="4" height="10" rx="2" />
+                  </svg>
+                </div>
+                <div class="tech-badge" data-cursor="MIKROTIK" aria-label="MikroTik">
+                  <img class="is-dark-ink" src="https://cdn.simpleicons.org/mikrotik/0f172a" alt="MikroTik" loading="lazy">
+                </div>
+                <div class="tech-badge" data-cursor="MEDIUM" aria-label="Medium">
+                  <svg class="tech-svg tech-svg--mono" viewBox="0 0 64 40" fill="currentColor" aria-hidden="true">
+                    <circle cx="17" cy="20" r="14" />
+                    <ellipse cx="42" cy="20" rx="7.5" ry="13.2" />
+                    <ellipse cx="56" cy="20" rx="3" ry="11.8" />
+                  </svg>
+                </div>
+              </div>
+              <div class="badge-group" aria-hidden="true">
+                <div class="tech-badge" data-cursor="HTML5">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" loading="lazy">
+                </div>
+                <div class="tech-badge" data-cursor="CSS3">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="" loading="lazy">
+                </div>
+                <div class="tech-badge" data-cursor="GIT">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" loading="lazy">
+                </div>
+                <div class="tech-badge" data-cursor="VS CODE">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" alt="" loading="lazy">
+                </div>
+                <div class="tech-badge" data-cursor="GOOGLE CLOUD">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/googlecloud/googlecloud-original.svg" alt="" loading="lazy">
+                </div>
+                <div class="tech-badge" data-cursor="CISCO">
+                  <svg class="tech-svg tech-svg--cisco" viewBox="0 0 64 36" fill="currentColor" aria-hidden="true">
+                    <rect x="2" y="15" width="4" height="10" rx="2" />
+                    <rect x="9" y="10" width="4" height="20" rx="2" />
+                    <rect x="16" y="4" width="4" height="28" rx="2" />
+                    <rect x="23" y="10" width="4" height="20" rx="2" />
+                    <rect x="30" y="15" width="4" height="10" rx="2" />
+                    <rect x="37" y="10" width="4" height="20" rx="2" />
+                    <rect x="44" y="4" width="4" height="28" rx="2" />
+                    <rect x="51" y="10" width="4" height="20" rx="2" />
+                    <rect x="58" y="15" width="4" height="10" rx="2" />
+                  </svg>
+                </div>
+                <div class="tech-badge" data-cursor="MIKROTIK">
+                  <img class="is-dark-ink" src="https://cdn.simpleicons.org/mikrotik/0f172a" alt="" loading="lazy">
+                </div>
+                <div class="tech-badge" data-cursor="MEDIUM">
+                  <svg class="tech-svg tech-svg--mono" viewBox="0 0 64 40" fill="currentColor" aria-hidden="true">
+                    <circle cx="17" cy="20" r="14" />
+                    <ellipse cx="42" cy="20" rx="7.5" ry="13.2" />
+                    <ellipse cx="56" cy="20" rx="3" ry="11.8" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="works-marquee__cta gutter">
+          <a class="pill-btn pill-btn--outline" href="https://github.com/DYRAFFF" target="_blank"
+            rel="noopener noreferrer" data-cursor="GITHUB">
+            <span class="rolling-text" data-i18n="gh_all">JELAJAHI GITHUB</span>
+            <span class="ms m16">code</span>
           </a>
         </div>
+      </section>
 
-        <div class="work-viewport">
-          <div class="work-track" id="work-track">
+      <!-- SECTION: IMPACT STATS (4-COL ARCHITECTURAL HAIRLINE GRID) -->
+      <section class="stats gutter" aria-label="Statistik Singkat">
+        <div class="stats__glow" aria-hidden="true"></div>
+        <div class="stats__grid">
+          <div class="stats__item rv">
+            <div class="stats__value display" data-count="3.97" data-dec="2" data-suffix="/4.00">3.97/4.00</div>
+            <div class="stats__label mono" data-i18n="st1">IPK KUMULATIF</div>
+            <p class="stats__sub" data-i18n="st1_sub">Beasiswa TI · Universitas Siber Indonesia</p>
+          </div>
+          <div class="stats__item rv" style="--d:.06s">
+            <div class="stats__value display" data-count="5" data-pad="2">05</div>
+            <div class="stats__label mono" data-i18n="st2">SEMESTER AKTIF</div>
+            <p class="stats__sub" data-i18n="st2_sub">Fokus UI/UX &amp; Full-Stack Web</p>
+          </div>
+          <div class="stats__item rv" style="--d:.12s">
+            <div class="stats__value display" data-count="4" data-suffix="+">4+</div>
+            <div class="stats__label mono" data-i18n="st3">PROYEK &amp; LOMBA</div>
+            <p class="stats__sub" data-i18n="st3_sub">Web App, Prototype &amp; GEMASTIK XIX</p>
+          </div>
+          <div class="stats__item rv" style="--d:.18s">
+            <div class="stats__value display" data-count="2" data-pad="2">02</div>
+            <div class="stats__label mono" data-i18n="st4">PROYEK DIPIMPIN</div>
+            <p class="stats__sub" data-i18n="st4_sub">Project Lead &amp; Technical Writer</p>
+          </div>
+        </div>
+      </section>
 
-            <!-- 01: Kantin-Digital -->
-            <article class="work-slide">
-              <div class="work-media">
-                <img src="assets/kantin.jpeg" alt="Tampilan website Kantin-Digital" loading="lazy">
+      <!-- SECTION: SELECTED WORK (SCROLL-PINNED 2-COL EDITORIAL SWITCHER) -->
+      <section class="featured-work" id="proyek" aria-label="Arsip Karya">
+        <div class="featured-work__pin" id="work-pin">
+          <div class="featured-work__head gutter">
+            <div>
+              <span class="heading-label" data-i18n="pr_eb">ARSIP KARYA</span>
+              <h2 class="section-title display" data-i18n="pr_t">SELECTED WORK</h2>
+            </div>
+
+            <div class="featured-work__controls">
+              <div class="work-tabs mono" role="tablist" aria-label="Pilih proyek">
+                <button type="button" class="work-tab is-active" data-work-idx="0" role="tab"
+                  aria-selected="true">01</button>
+                <button type="button" class="work-tab" data-work-idx="1" role="tab" aria-selected="false">02</button>
+                <button type="button" class="work-tab" data-work-idx="2" role="tab" aria-selected="false">03</button>
+                <button type="button" class="work-tab" data-work-idx="3" role="tab" aria-selected="false">04</button>
               </div>
-              <div class="work-info">
-                <span class="mono sm mu work-cat">WEB APPLICATION</span>
-                <h3>Kantin-Digital</h3>
-                <p class="mu" data-i18n="p1">Aplikasi web terintegrasi yang menghubungkan Mahasiswa, Penjual (Tenant
-                  Lapak), dan Admin Kampus, lengkap dengan Display Antrian Real-Time untuk layar monitor di area kantin.
+              <div class="work-progress">
+                <div class="work-progress__bar"><i id="work-bar-fill"></i></div>
+                <span class="mono" id="work-counter">01 / 04</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="featured-work__stage gutter">
+            <!-- Project 01 -->
+            <article class="work-item is-active" data-work-slide="0">
+              <div class="work-item__info">
+                <span class="work-item__cat mono">01 · WEB APPLICATION</span>
+                <h3 class="work-item__title display">KANTIN-DIGITAL</h3>
+                <p class="work-item__role">Project Lead &amp; Full-Stack Developer · 2026</p>
+                <p class="work-item__desc" data-i18n="p1">
+                  Aplikasi web terintegrasi yang menghubungkan Mahasiswa, Penjual (Tenant Lapak), dan Admin Kampus,
+                  lengkap dengan Display Antrian Real-Time untuk layar monitor di area kantin.
                 </p>
-                <div class="work-meta mono sm">
-                  <div class="wm-row"><span class="mu">ROLE</span><span>Project Lead &amp; Full-Stack</span></div>
-                  <div class="wm-row"><span class="mu">YEAR</span><span>2026</span></div>
-                  <div class="wm-row"><span class="mu">STACK</span><span>Python / Flask / MySQL</span></div>
+                <div class="work-item__tags mono">
+                  <span>Python</span>
+                  <span>Flask</span>
+                  <span>MySQL</span>
+                  <span>Real-Time Queue</span>
                 </div>
-                <div class="row">
-                  <a class="pill sm-pill" href="https://github.com/DYRAFFF/kantin-digital" target="_blank"
-                    rel="noopener noreferrer">
-                    <span>GitHub</span><span class="ms m16">north_east</span>
+                <div class="work-item__links">
+                  <a class="text-cta" href="https://github.com/DYRAFFF/kantin-digital" target="_blank"
+                    rel="noopener noreferrer" data-cursor="GITHUB">
+                    <span class="ms m16">code</span><span>GitHub</span>
                   </a>
-                  <a class="more" href="#kontak"><span data-i18n="ask">Tanya soal proyek ini</span><span
-                      class="ms m16">arrow_forward</span></a>
+                  <a class="text-cta text-cta--muted" href="#kontak">
+                    <span class="ms m16">chat_bubble</span><span data-i18n="ask">Tanya soal proyek ini</span>
+                  </a>
                 </div>
               </div>
+              <a class="work-item__media" href="https://github.com/DYRAFFF/kantin-digital" target="_blank"
+                rel="noopener noreferrer" data-cursor="VIEW">
+                <img src="assets/kantin.jpeg" alt="Tampilan website Kantin-Digital" loading="lazy">
+              </a>
             </article>
 
-            <!-- 02: Perpustakaan-Digital -->
-            <article class="work-slide">
-              <div class="work-media">
+            <!-- Project 02 -->
+            <article class="work-item" data-work-slide="1">
+              <div class="work-item__info">
+                <span class="work-item__cat mono">02 · LIBRARY MANAGEMENT SYSTEM</span>
+                <h3 class="work-item__title display">PERPUSTAKAAN-DIGITAL</h3>
+                <p class="work-item__role">Project Lead &amp; Technical Writer · 2026</p>
+                <p class="work-item__desc" data-i18n="p2">
+                  Sistem Informasi Manajemen Perpustakaan Digital berbasis web full-stack menggunakan REST API backend,
+                  basis data relasional, serta antarmuka Admin &amp; Anggota.
+                </p>
+                <div class="work-item__tags mono">
+                  <span>Spring Boot</span>
+                  <span>Java</span>
+                  <span>MySQL</span>
+                  <span>JavaScript</span>
+                </div>
+                <div class="work-item__links">
+                  <a class="text-cta" href="https://github.com/DYRAFFF/Perpustakaan-digital" target="_blank"
+                    rel="noopener noreferrer" data-cursor="GITHUB">
+                    <span class="ms m16">code</span><span>GitHub</span>
+                  </a>
+                  <a class="text-cta text-cta--muted" href="#kontak">
+                    <span class="ms m16">chat_bubble</span><span data-i18n="ask">Tanya soal proyek ini</span>
+                  </a>
+                </div>
+              </div>
+              <a class="work-item__media" href="https://github.com/DYRAFFF/Perpustakaan-digital" target="_blank"
+                rel="noopener noreferrer" data-cursor="VIEW">
                 <img src="assets/perpus.webp" alt="Tampilan website Perpustakaan-Digital" loading="lazy">
-              </div>
-              <div class="work-info">
-                <span class="mono sm mu work-cat">LIBRARY MANAGEMENT SYSTEM</span>
-                <h3>Perpustakaan-Digital</h3>
-                <p class="mu" data-i18n="p2">Sistem Informasi Manajemen Perpustakaan Digital berbasis web full-stack
-                  menggunakan REST API backend, basis data relasional, serta antarmuka Admin &amp; Anggota.</p>
-                <div class="work-meta mono sm">
-                  <div class="wm-row"><span class="mu">ROLE</span><span>Project Lead &amp; Technical Writer</span></div>
-                  <div class="wm-row"><span class="mu">YEAR</span><span>2026</span></div>
-                  <div class="wm-row"><span class="mu">STACK</span><span>Spring Boot / MySQL / JavaScript</span></div>
-                </div>
-                <div class="row">
-                  <a class="pill sm-pill" href="https://github.com/DYRAFFF/Perpustakaan-digital" target="_blank"
-                    rel="noopener noreferrer">
-                    <span>GitHub</span><span class="ms m16">north_east</span>
-                  </a>
-                  <a class="more" href="#kontak"><span data-i18n="ask">Tanya soal proyek ini</span><span
-                      class="ms m16">arrow_forward</span></a>
-                </div>
-              </div>
+              </a>
             </article>
 
-            <!-- 03: BIZIFA PAY -->
-            <article class="work-slide">
-              <div class="work-media">
+            <!-- Project 03 -->
+            <article class="work-item" data-work-slide="2">
+              <div class="work-item__info">
+                <span class="work-item__cat mono">03 · UI/UX &amp; MOBILE PROTOTYPE</span>
+                <h3 class="work-item__title display">BIZIFA PAY</h3>
+                <p class="work-item__role">UI/UX Designer · 2026</p>
+                <p class="work-item__desc" data-i18n="p4">
+                  Prototype aplikasi e-wallet di Figma dengan inovasi pembayaran digital mahasiswa, dilengkapi fitur
+                  pengingat pengeluaran agar lebih terkontrol.
+                </p>
+                <div class="work-item__tags mono">
+                  <span>Figma</span>
+                  <span>Prototyping</span>
+                  <span>Design System</span>
+                  <span>Mobile UI</span>
+                </div>
+                <div class="work-item__links">
+                  <a class="text-cta"
+                    href="https://www.figma.com/design/DPNei6piLXqFMuFYCPTEyG/PROTOTYPE-BIZIFA-PAY?node-id=0-1&amp;t=YvZIbf6Lkl0XyCJx-1"
+                    target="_blank" rel="noopener noreferrer" data-cursor="FIGMA">
+                    <span class="ms m16">layers</span><span data-i18n="fig">Lihat prototype</span>
+                  </a>
+                  <a class="text-cta text-cta--muted" href="#kontak">
+                    <span class="ms m16">chat_bubble</span><span data-i18n="ask">Tanya soal proyek ini</span>
+                  </a>
+                </div>
+              </div>
+              <a class="work-item__media"
+                href="https://www.figma.com/design/DPNei6piLXqFMuFYCPTEyG/PROTOTYPE-BIZIFA-PAY?node-id=0-1&amp;t=YvZIbf6Lkl0XyCJx-1"
+                target="_blank" rel="noopener noreferrer" data-cursor="FIGMA">
                 <img src="assets/BIZIFA%20PAY.jpeg" alt="Tampilan prototype E-Wallet BIZIFA PAY" loading="lazy">
-              </div>
-              <div class="work-info">
-                <span class="mono sm mu work-cat">UI/UX &amp; MOBILE PROTOTYPE</span>
-                <h3>BIZIFA PAY</h3>
-                <p class="mu" data-i18n="p4">Prototype aplikasi e-wallet di Figma dengan inovasi pembayaran digital
-                  mahasiswa, dilengkapi fitur pengingat pengeluaran agar lebih terkontrol.</p>
-                <div class="work-meta mono sm">
-                  <div class="wm-row"><span class="mu">ROLE</span><span>UI/UX Designer</span></div>
-                  <div class="wm-row"><span class="mu">YEAR</span><span>2026</span></div>
-                  <div class="wm-row"><span class="mu">STACK</span><span>Figma / Prototyping / Design System</span>
-                  </div>
-                </div>
-                <div class="row">
-                  <a class="pill sm-pill"
-                    href="https://www.figma.com/design/DPNei6piLXqFMuFYCPTEyG/PROTOTYPE-BIZIFA-PAY?node-id=0-1&t=YvZIbf6Lkl0XyCJx-1"
-                    target="_blank" rel="noopener noreferrer">
-                    <span data-i18n="fig">Lihat prototype</span><span class="ms m16">north_east</span>
-                  </a>
-                  <a class="more" href="#kontak"><span data-i18n="ask">Tanya soal proyek ini</span><span
-                      class="ms m16">arrow_forward</span></a>
-                </div>
-              </div>
+              </a>
             </article>
 
-            <!-- 04: GEMASTIK 2026 (AksaraNetra) -->
-            <article class="work-slide">
-              <div class="work-media">
+            <!-- Project 04 -->
+            <article class="work-item" data-work-slide="3">
+              <div class="work-item__info">
+                <span class="work-item__cat mono">04 · GEMASTIK XIX 2026 · DIVISI VIII PPL</span>
+                <h3 class="work-item__title display">AKSARANETRA</h3>
+                <p class="work-item__role">UI/UX Designer &amp; Proposal Writer · Tim Cyber Gemash</p>
+                <p class="work-item__desc" data-i18n="p3">
+                  Aplikasi web audit dan perbaikan aksesibilitas otomatis yang dirancang khusus untuk membantu pengguna
+                  tunanetra membaca halaman publik dengan screen reader dan keyboard.
+                </p>
+                <div class="work-item__tags mono">
+                  <span>Accessibility</span>
+                  <span>UI/UX</span>
+                  <span>Proposal</span>
+                  <span>Babak Penyisihan</span>
+                </div>
+                <div class="work-item__links">
+                  <a class="text-cta" href="https://youtu.be/Dip3k0HAL2o" target="_blank" rel="noopener noreferrer"
+                    data-cursor="WATCH">
+                    <span class="ms m16">play_circle</span><span data-i18n="yt_demo">Video Demo</span>
+                  </a>
+                  <a class="text-cta text-cta--muted" href="#kontak">
+                    <span class="ms m16">chat_bubble</span><span data-i18n="ask">Tanya soal proyek ini</span>
+                  </a>
+                </div>
+              </div>
+              <a class="work-item__media" href="https://youtu.be/Dip3k0HAL2o" target="_blank" rel="noopener noreferrer"
+                data-cursor="WATCH">
                 <img src="assets/gemastik.jpeg" alt="AksaraNetra - GEMASTIK XIX 2026 Cyber University" loading="lazy">
-              </div>
-              <div class="work-info">
-                <span class="mono sm mu work-cat">GEMASTIK XIX 2026 · DIVISI VIII PENGEMBANGAN PERANGKAT LUNAK</span>
-                <h3>AksaraNetra (GEMASTIK 2026)</h3>
-                <p class="mu" data-i18n="p3">Aplikasi web audit dan perbaikan aksesibilitas otomatis yang dirancang
-                  khusus untuk membantu pengguna tunanetra membaca halaman publik dengan screen reader dan keyboard.</p>
-                <div class="work-meta mono sm">
-                  <div class="wm-row"><span class="mu">TEAM</span><span>Cyber Gemash (Farid, Rafi, Dimas)</span></div>
-                  <div class="wm-row"><span class="mu">ROLE</span><span>UI/UX Designer &amp; Proposal Writer</span>
-                  </div>
-                  <div class="wm-row"><span class="mu">RESULT</span><span>Babak Penyisihan</span></div>
-                </div>
-                <div class="row">
-                  <a class="pill sm-pill" href="https://youtu.be/Dip3k0HAL2o" target="_blank" rel="noopener noreferrer">
-                    <span data-i18n="yt_demo">Video Demo</span><span class="ms m16">play_circle</span>
-                  </a>
-                  <a class="more" href="#kontak"><span data-i18n="ask">Tanya soal proyek ini</span><span
-                      class="ms m16">arrow_forward</span></a>
-                </div>
-              </div>
+              </a>
             </article>
-
           </div>
         </div>
+      </section>
 
-        <div class="ct work-foot mono sm">
-          <span class="mu">SCROLL</span>
-          <div class="work-bar"><i id="work-bar-fill"></i></div>
-          <span id="work-counter">01 / 04</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- KEAHLIAN -->
-    <section class="ct sec" id="keahlian">
-      <div class="g12">
-        <div class="s5 sticky">
-          <span class="eb" data-i18n="sk_eb">Keahlian</span>
-          <h2 data-i18n="sk_t">Yang sudah saya pelajari</h2>
-          <div class="stack sk-intro">
+      <!-- SECTION: KEAHLIAN / SERVICES (SCROLL-PINNED AUTO-EXPANDING ACCORDION) -->
+      <section class="services" id="keahlian" aria-label="Keahlian">
+        <div class="services__pin" id="services-pin">
+          <div class="services__head gutter">
             <div>
-              <h3 class="h3i"><span class="ms pri">code</span><span data-i18n="sk1">Web &amp; Desain</span></h3>
-              <p class="mu" data-i18n="sk1d">Membuat website dimulai dari database, backend hingga frontend dan
-                merancang mockup UI pada aplikasi Figma.</p>
+              <span class="heading-label" data-i18n="sk_eb">WHAT I DO</span>
+              <h2 class="section-title display" data-i18n="sk_t">KEAHLIAN</h2>
             </div>
-            <div>
-              <h3 class="h3i"><span class="ms pri">description</span><span data-i18n="sk2">Dokumen &amp; Tim</span>
-              </h3>
-              <p class="mu" data-i18n="sk2d">Menyusun laporan, proposal, dan dokumen teknis, menulis artikel, serta
-                menganalisis kinerja tim untuk mencapai tujuan tepat waktu.</p>
-            </div>
+            <p class="services__intro" data-i18n="sk_sub">
+              Hal yang biasa saya kerjakan, mulai dari desain UI, pembuatan web, hingga dokumen proyek.
+            </p>
           </div>
-        </div>
-        <div class="s7 svc">
-          <div class="svc-r rv">
-            <span class="mono idx">01</span>
-            <div>
-              <h3 data-i18n="g1">Web &amp; Pemrograman</h3>
-              <div class="chips"><span class="chip">Website</span><span class="chip">Java</span><span
-                  class="chip">JavaScript</span><span class="chip">Python</span><span class="chip">Spring
-                  Boot</span><span class="chip">Flask</span></div>
-            </div>
-          </div>
-          <div class="svc-r rv">
-            <span class="mono idx">02</span>
-            <div>
-              <h3>Database &amp; Tools</h3>
-              <div class="chips"><span class="chip">MySQL</span><span class="chip">Git</span><span
-                  class="chip">GitHub</span><span class="chip">VS Code</span><span class="chip">Figma</span></div>
-            </div>
-          </div>
-          <div class="svc-r rv">
-            <span class="mono idx">03</span>
-            <div>
-              <h3 data-i18n="g3">Jaringan</h3>
-              <div class="chips"><span class="chip">LAN Crimping</span><span class="chip">Cisco Packet
-                  Tracer</span><span class="chip">Mikrotik</span></div>
-            </div>
-          </div>
-          <div class="svc-r rv">
-            <span class="mono idx">04</span>
-            <div>
-              <h3 data-i18n="g4">Dokumen &amp; Penulisan</h3>
-              <div class="chips"><span class="chip">Proposal</span><span class="chip"
-                  data-i18n="ch_art">Artikel</span><span class="chip">Medium</span><span class="chip"
-                  data-i18n="ch_rep">Laporan</span><span class="chip" data-i18n="ch_td">Dokumen teknis</span><span
-                  class="chip">PowerPoint</span><span class="chip">Microsoft Word</span></div>
-            </div>
-          </div>
-          <div class="svc-r rv">
-            <span class="mono idx">05</span>
-            <div>
-              <h3 data-i18n="g5">Kerja Tim &amp; Lainnya</h3>
-              <div class="chips"><span class="chip" data-i18n="ch_team">Analisis kerja tim</span><span class="chip"
-                  data-i18n="ch_trend">Tren media sosial</span><span class="chip" data-i18n="ch_en">Bahasa
-                  Inggris</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- QUOTE -->
-    <section class="ct sec quote rv">
-      <span class="mono lab" data-i18n="n2l">Di dalam tim</span>
-      <blockquote data-i18n="n2">Saya suka memimpin banyak proyek, menganalisa cara kerja tim dan memberikan saran
-        yang benar, mengatur waktu kerja supaya semuanya selesai tepat waktu.</blockquote>
-      <div class="by"><span class="av"><img src="assets/profile.jpeg" alt="" onerror="this.remove()"></span><span
-          class="mono sm">Muhammad Farid Farhan</span></div>
-    </section>
-
-    <!-- PENDIDIKAN & SERTIFIKASI -->
-    <section class="ct sec" id="pendidikan">
-      <div class="between wrap sec-h">
-        <div>
-          <span class="eb" data-i18n="edu_eb">Jejak Belajar</span>
-          <h2 data-i18n="edu_t">Pendidikan</h2>
-        </div>
-        <span class="ms big mu">school</span>
-      </div>
-
-      <div class="edu-list rv">
-        <div class="edu-row">
-          <span class="mono sm mu">2024 — Now</span>
-          <div>
-            <h3 data-i18n="e1">Teknologi Informasi</h3>
-            <p class="mu">Universitas Siber Indonesia</p>
-          </div>
-          <span class="mono sm bd">Semester 5</span>
-        </div>
-
-        <div class="edu-row">
-          <span class="mono sm mu">2021 — 2024</span>
-          <div>
-            <h3 data-i18n="e2">Teknik Komputer dan Jaringan</h3>
-            <p class="mu">SMK 3 Perguruan Cikini</p>
-          </div>
-          <span class="mono sm mu">SMK</span>
-        </div>
-
-        <div class="edu-row">
-          <span class="mono sm yr">Skill Badge</span>
-          <div>
-            <h3>Google Cloud Essentials</h3>
-            <p class="mu sm" data-i18n="cert_d">Skill Badge resmi · Komputasi awan, VM, dan infrastruktur GCP.</p>
-          </div>
-          <a class="more"
-            href="https://www.skills.google/public_profiles/df3ec54c-3d77-4dcd-8615-53912c9af21b/badges/29270233"
-            target="_blank" rel="noopener noreferrer"><span data-i18n="cert_b">Lihat Badge</span><span
-              class="ms m16">north_east</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- TULISAN (opsional: muncul bila link Medium diisi) -->
-    <section class="ct sec" id="tulisan" data-opt>
-      <div class="banner rv">
-        <div>
-          <span class="eb" data-i18n="wr_eb">Tulisan</span>
-          <h2 data-i18n="wr_t">Artikel yang saya tulis</h2>
-          <p class="mu" style="margin-top:10px;max-width:32rem" data-i18n="wr_d">Kumpulan artikel yang saya tulis di
-            Medium.</p>
-        </div>
-        <a class="pill" href="https://medium.com/@farid.farhan" target="_blank" rel="noopener noreferrer"><span
-            data-i18n="wr_b">Baca di Medium</span><span class="ms m16">north_east</span></a>
-      </div>
-    </section>
-
-    <!-- KONTAK -->
-    <section class="ct sec contact" id="kontak">
-      <div class="contact-in rv">
-        <div class="g12 gc">
-          <div class="s5 stack2">
-            <div class="stack">
-              <span class="eb" data-i18n="ct_eb">Kartu Pos</span>
-              <h2 data-i18n="ct_t">Mau bekerja sama dengan saya?</h2>
-              <p class="mu" data-i18n="ct_d">Hubungi saya lewat email atau WhatsApp, atau tinggalkan pesan di sini.</p>
+          <div class="services__list gutter" id="services-list">
+            <!-- 01 -->
+            <div class="service-row is-open" data-svc="0" data-preview="assets/kantin.jpeg|assets/perpus.webp"
+              data-preview-cap="Kantin-Digital · Perpustakaan-Digital">
+              <button type="button" class="service-row__head" aria-expanded="true">
+                <span class="service-row__num display">01</span>
+                <span class="service-row__title display" data-i18n="g1">WEB &amp; PEMROGRAMAN</span>
+                <span class="service-row__icon" aria-hidden="true"></span>
+              </button>
+              <div class="service-row__body">
+                <div class="service-row__content">
+                  <p data-i18n="sk1d">Membuat website dimulai dari database, backend hingga frontend dengan arsitektur
+                    REST API dan tampilan responsif.</p>
+                  <div class="service-tags mono">
+                    <span>Website</span><span>Java</span><span>JavaScript</span><span>Python</span><span>Spring
+                      Boot</span><span>Flask</span>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="stack topline">
-              <a class="mail" href="mailto:farid.farhan2019@gmail.com">farid.farhan2019@gmail.com</a>
-              <div class="row">
-                <a class="chip btnchip" href="https://wa.me/6285946522332" target="_blank" rel="noopener">WhatsApp</a>
-                <a class="chip btnchip" href="https://github.com/DYRAFFF" target="_blank" rel="noopener">GitHub</a>
-                <a class="chip btnchip" href="https://www.linkedin.com/in/farid-farhan-631143391/" target="_blank"
-                  rel="noopener">LinkedIn</a>
+
+            <!-- 02 -->
+            <div class="service-row" data-svc="1" data-preview="assets/BIZIFA%20PAY.jpeg"
+              data-preview-cap="BIZIFA PAY · Figma Prototype">
+              <button type="button" class="service-row__head" aria-expanded="false">
+                <span class="service-row__num display">02</span>
+                <span class="service-row__title display" data-i18n="g2">DATABASE &amp; DESIGN TOOLS</span>
+                <span class="service-row__icon" aria-hidden="true"></span>
+              </button>
+              <div class="service-row__body">
+                <div class="service-row__content">
+                  <p data-i18n="sk2_tools">Merancang mockup antarmuka dan design system di Figma, mengelola basis data
+                    relasional MySQL, serta version control rapi dengan Git.</p>
+                  <div class="service-tags mono">
+                    <span>MySQL</span><span>Figma</span><span>Git</span><span>GitHub</span><span>VS Code</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 03 -->
+            <div class="service-row" data-svc="2">
+              <button type="button" class="service-row__head" aria-expanded="false">
+                <span class="service-row__num display">03</span>
+                <span class="service-row__title display" data-i18n="g3">JARINGAN &amp; CLOUD</span>
+                <span class="service-row__icon" aria-hidden="true"></span>
+              </button>
+              <div class="service-row__body">
+                <div class="service-row__content">
+                  <p data-i18n="sk3_net">Berpengalaman dari latar belakang TKJ serta Google Cloud Essentials untuk dasar
+                    infrastruktur jaringan, VM, dan topologi.</p>
+                  <div class="service-tags mono">
+                    <span>LAN Crimping</span><span>Cisco Packet Tracer</span><span>Mikrotik</span><span>Google
+                      Cloud</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 04 -->
+            <div class="service-row" data-svc="3" data-preview="assets/gemastik.jpeg"
+              data-preview-cap="GEMASTIK XIX · Proposal &amp; Docs">
+              <button type="button" class="service-row__head" aria-expanded="false">
+                <span class="service-row__num display">04</span>
+                <span class="service-row__title display" data-i18n="g4">DOKUMEN &amp; PENULISAN</span>
+                <span class="service-row__icon" aria-hidden="true"></span>
+              </button>
+              <div class="service-row__body">
+                <div class="service-row__content">
+                  <p data-i18n="sk2d">Menyusun laporan, proposal kompetisi, dan dokumen teknis secara sistematis serta
+                    menulis artikel informatif di Medium.</p>
+                  <div class="service-tags mono">
+                    <span>Proposal</span><span data-i18n="ch_art">Artikel</span><span>Medium</span><span
+                      data-i18n="ch_rep">Laporan</span><span data-i18n="ch_td">Dokumen
+                      Teknis</span><span>PowerPoint</span><span>MS Word</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 05 -->
+            <div class="service-row" data-svc="4" data-preview="assets/profile.jpeg"
+              data-preview-cap="Leadership &amp; Team Collaboration">
+              <button type="button" class="service-row__head" aria-expanded="false">
+                <span class="service-row__num display">05</span>
+                <span class="service-row__title display" data-i18n="g5">KERJA TIM &amp; LAINNYA</span>
+                <span class="service-row__icon" aria-hidden="true"></span>
+              </button>
+              <div class="service-row__body">
+                <div class="service-row__content">
+                  <p data-i18n="n2">Saya suka memimpin proyek, menganalisa cara kerja tim dan memberikan saran yang
+                    tepat, serta mengatur waktu kerja agar semuanya selesai tepat waktu.</p>
+                  <div class="service-tags mono">
+                    <span data-i18n="ch_team">Analisis Kerja Tim</span><span data-i18n="ch_trend">Tren Media
+                      Sosial</span><span data-i18n="ch_en">Bahasa Inggris</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-          <form class="s7 stack2" id="cf" data-endpoint="https://formspree.io/f/maejdjra">
-            <div class="g2">
-              <label><span class="mono sm mu" data-i18n="f_n">Nama kamu</span><input name="n" required
-                  autocomplete="name"></label>
-              <label><span class="mono sm mu" data-i18n="f_e">Email</span><input name="e" type="email" required
-                  autocomplete="email"></label>
+        </div>
+
+        <!-- Cursor-Following Hover Preview Card -->
+        <div class="svc-preview" id="svc-preview" aria-hidden="true">
+          <div class="svc-preview__grid" id="svc-preview-grid">
+            <img src="assets/kantin.jpeg" alt="" id="svc-preview-img-1">
+            <img src="assets/perpus.webp" alt="" id="svc-preview-img-2" hidden>
+          </div>
+          <span class="svc-preview__cap mono" id="svc-preview-cap"></span>
+        </div>
+      </section>
+
+      <!-- SECTION: QUOTE + PENDIDIKAN + TULISAN -->
+      <section class="learning gutter" id="pendidikan" aria-label="Pendidikan dan Tulisan">
+        <div class="quote-band rv">
+          <span class="heading-label" data-i18n="n2l">DI DALAM TIM</span>
+          <blockquote class="quote-band__text" data-i18n="n2">
+            Saya suka memimpin banyak proyek, menganalisa cara kerja tim dan memberikan saran yang benar, mengatur waktu
+            kerja supaya semuanya selesai tepat waktu.
+          </blockquote>
+          <div class="quote-band__by">
+            <span class="av"><img src="assets/profile.jpeg" alt="" onerror="this.remove()"></span>
+            <span class="mono">MUHAMMAD FARID FARHAN</span>
+          </div>
+        </div>
+
+        <div class="edu-block">
+          <div class="edu-block__head">
+            <div>
+              <span class="heading-label" data-i18n="edu_eb">JEJAK BELAJAR</span>
+              <h2 class="section-title display" data-i18n="edu_t">PENDIDIKAN &amp; SERTIFIKASI</h2>
             </div>
-            <label><span class="mono sm mu" data-i18n="f_m">Pesan</span><textarea name="m" rows="4"
-                required></textarea></label>
-            <div class="between wrap">
-              <button class="pill" type="submit"><span data-i18n="f_s">Kirim pesan</span><span
-                  class="ms m16">send</span></button>
-              <p class="ok" id="fm" hidden data-i18n="f_mail">Aplikasi emailmu akan terbuka. Tinggal kirim ya!</p>
-              <p class="ok" id="fo" hidden data-i18n="f_ok">Terima kasih! Pesanmu sudah terkirim.</p>
-              <p class="ok" id="fx" hidden data-i18n="f_err">Pesan gagal terkirim. Coba lagi atau kirim lewat email.</p>
+          </div>
+
+          <div class="edu-list">
+            <div class="edu-row rv">
+              <span class="edu-row__date mono">2024 — NOW</span>
+              <div class="edu-row__main">
+                <h3 data-i18n="e1">Teknologi Informasi</h3>
+                <p>Universitas Siber Indonesia</p>
+              </div>
+              <span class="edu-pill mono">SEMESTER 5 · IPK 3.97/4.00</span>
+            </div>
+
+            <div class="edu-row rv" style="--d:.06s">
+              <span class="edu-row__date mono">2021 — 2024</span>
+              <div class="edu-row__main">
+                <h3 data-i18n="e2">Teknik Komputer dan Jaringan</h3>
+                <p>SMK 3 Perguruan Cikini</p>
+              </div>
+              <span class="edu-pill edu-pill--muted mono">SMK</span>
+            </div>
+
+            <div class="edu-row rv" style="--d:.12s">
+              <span class="edu-row__date mono accent-text">SKILL BADGE</span>
+              <div class="edu-row__main">
+                <h3>Google Cloud Essentials</h3>
+                <p data-i18n="cert_d">Skill Badge resmi · Komputasi awan, VM, dan infrastruktur GCP.</p>
+              </div>
+              <a class="text-cta"
+                href="https://www.skills.google/public_profiles/df3ec54c-3d77-4dcd-8615-53912c9af21b/badges/29270233"
+                target="_blank" rel="noopener noreferrer" data-cursor="BADGE">
+                <span class="ms m16">verified</span><span data-i18n="cert_b">Lihat Badge</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tulisan Medium Banner -->
+        <div class="writing-strip rv" id="tulisan" data-opt>
+          <div>
+            <span class="heading-label" data-i18n="wr_eb">TULISAN</span>
+            <h3 class="writing-strip__title display" data-i18n="wr_t">ARTIKEL DI MEDIUM</h3>
+            <p class="writing-strip__desc" data-i18n="wr_d">Kumpulan artikel teknologi, dan catatan belajar yang saya
+              tulis di Medium.</p>
+          </div>
+          <a class="pill-btn pill-btn--outline" href="https://medium.com/@farid.farhan" target="_blank"
+            rel="noopener noreferrer" data-cursor="READ">
+            <span class="rolling-text" data-i18n="wr_b">BACA DI MEDIUM</span>
+            <span class="ms m16">article</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- LAYER 3: STICKY CURTAIN-REVEAL CONTACT & FOOTER -->
+    <footer class="contact-footer" id="kontak" aria-label="Kontak dan Footer">
+      <div class="contact-footer__glow" aria-hidden="true"></div>
+      <div class="contact-footer__inner gutter">
+
+        <!-- Top Split: Monumental CTA + Sleek Formspree Form -->
+        <div class="contact-top">
+          <div class="contact-top__left">
+            <p class="contact-prompt">
+              <span data-i18n="ct_pre">Punya proyek, peluang magang, atau ide kolaborasi?</span>
+              <span class="accent" data-i18n="ct_hi">Sapa saya.</span>
+            </p>
+            <a class="contact-big display rolling-text" href="mailto:farid.farhan2019@gmail.com" data-cursor="EMAIL">
+              <span data-i18n="ct_big">LET'S TALK</span>
+            </a>
+          </div>
+
+          <form class="contact-form" id="cf" data-endpoint="https://formspree.io/f/maejdjra">
+            <div class="contact-form__row">
+              <label class="field">
+                <span class="mono" data-i18n="f_n">NAMA KAMU</span>
+                <input name="n" required autocomplete="name" placeholder="Nama / Perusahaan">
+              </label>
+              <label class="field">
+                <span class="mono" data-i18n="f_e">EMAIL</span>
+                <input name="e" type="email" required autocomplete="email" placeholder="nama@email.com">
+              </label>
+            </div>
+            <label class="field">
+              <span class="mono" data-i18n="f_m">PESAN</span>
+              <textarea name="m" rows="3" required
+                placeholder="Ceritakan singkat proyek atau peluang magang..."></textarea>
+            </label>
+            <div class="contact-form__foot">
+              <button class="pill-btn pill-btn--primary" type="submit" data-cursor="SEND">
+                <span class="rolling-text" data-i18n="f_s">KIRIM PESAN</span>
+                <span class="ms m16">mail</span>
+              </button>
+              <p class="form-msg" id="fm" hidden data-i18n="f_mail">Aplikasi emailmu akan terbuka. Tinggal kirim ya!</p>
+              <p class="form-msg" id="fo" hidden data-i18n="f_ok">Terima kasih! Pesanmu sudah terkirim.</p>
+              <p class="form-msg form-msg--err" id="fx" hidden data-i18n="f_err">Pesan gagal terkirim. Coba lagi atau
+                kirim lewat email.</p>
             </div>
           </form>
         </div>
+
+        <!-- Middle 3-Column Index -->
+        <div class="contact-mid">
+          <div class="contact-col">
+            <span class="heading-label">EMAIL</span>
+            <div class="contact-email-wrap">
+              <a class="contact-email" href="mailto:farid.farhan2019@gmail.com">farid.farhan2019@gmail.com</a>
+              <button type="button" class="copy-pill mono" id="copy-email-btn" data-email="farid.farhan2019@gmail.com"
+                data-i18n="copy_btn">SALIN</button>
+            </div>
+          </div>
+
+          <div class="contact-col">
+            <span class="heading-label">SOCIALS</span>
+            <div class="contact-links">
+              <a href="https://wa.me/6285946522332" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a href="https://github.com/DYRAFFF" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://www.linkedin.com/in/farid-farhan-631143391/" target="_blank"
+                rel="noopener noreferrer">LinkedIn</a>
+              <a href="https://medium.com/@farid.farhan" target="_blank" rel="noopener noreferrer">Medium</a>
+            </div>
+          </div>
+
+          <div class="contact-col">
+            <span class="heading-label">MENU</span>
+            <div class="contact-links">
+              <a href="#top" data-i18n="n_home">Beranda</a>
+              <a href="#tentang" data-i18n="n_about">Tentang</a>
+              <a href="#proyek" data-i18n="n_projects">Karya</a>
+              <a href="#keahlian" data-i18n="n_skills">Keahlian</a>
+              <a href="#pendidikan" data-i18n="n_edu">Belajar</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Bar (Zone 3 Anchor for Floating Logo) -->
+        <div class="contact-bottom mono">
+          <div class="contact-bottom__left">
+            <span class="footer-logo-slot" aria-hidden="true"></span>
+            <p data-i18n="foot">© 2026 Muhammad Farid Farhan · Jakarta Selatan</p>
+          </div>
+          <a href="#top" class="back-top" id="back-to-top">
+            <span class="back-top__dot" aria-hidden="true"></span>
+            <span data-i18n="back_top">Back to top</span>
+          </a>
+        </div>
+
       </div>
-    </section>
-  </main>
+    </footer>
+  </div>
 
-  <footer class="ct foot">
-    <div class="mega" aria-hidden="true">farid farhan.</div>
-    <div class="foot-r mono">
-      <p data-i18n="foot">© 2026 Muhammad Farid Farhan · Jakarta Selatan</p>
-      <div><a href="#tentang" data-i18n="n_about">tentang</a><a href="#proyek" data-i18n="n_projects">karya</a><a
-          href="#kontak" data-i18n="n_contact">kontak</a></div>
-    </div>
-  </footer>
-
+  <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
