@@ -14,7 +14,7 @@ Website portofolio pribadi untuk menampilkan profil, pengalaman, keahlian, pendi
   - Masthead serif editorial **`FARID`** (`Cormorant Garamond`) di belakang foto cutout dengan efek *layered parallax* GSAP.
   - Navbar kapsul kaca (*Floating Glass Pill*) di tengah atas dengan animasi *rolling-text* per huruf.
   - Floating logo **`FF.`** 3-zona (Hero → tengah-bawah sebagai *Quick Menu* → Footer).
-- **Interactive Global Physics Logos (Matter.js):** 16 tile logo teknologi berjatuhan di bagian bawah layar di seluruh halaman, dapat digeser dan dilempar bebas, dilengkapi *bumper* tak terlihat di sekitar tombol `FF.` serta tombol *Drop Again* & *Hide/Show*.
+- **Interactive Stack Matrix (Bi-Directional):** Grid simetris 16 logo teknologi (`8×2` desktop / `4×4` mobile) di dalam bagian **Keahlian** yang terhubung 2 arah dengan 4 kartu proyek ber-thumbnail dan strip pengalaman/sertifikasi — hover atau klik logo untuk menyorot proyek terkait, atau hover proyek untuk menyalakan seluruh logo yang dipakai.
 - **Layout & Animasi Scroll:**
   - Arsitektur *Sticky Curtain* (`Hero` → konten utama → `Sticky Footer`) dengan Preloader pembuka (`00%–100%`).
   - Section **Tentang Saya + 4 Statistik** kompak dengan animasi *count-up*.
@@ -52,7 +52,7 @@ Website portofolio pribadi untuk menampilkan profil, pengalaman, keahlian, pendi
 ## Teknologi yang Digunakan
 
 - **Core:** HTML5, CSS3 (Custom Properties, Grid, Flexbox, View Transitions), Vanilla JavaScript
-- **Animasi, Scroll & Fisika:** [GSAP 3.12 + ScrollTrigger](https://gsap.com/), [Lenis](https://lenis.darkroom.engineering/), [Matter.js](https://brm.io/matter-js/)
+- **Animasi & Smooth Scroll:** [GSAP 3.12 + ScrollTrigger](https://gsap.com/), [Lenis](https://lenis.darkroom.engineering/)
 - **Tipografi & Ikon:** Google Fonts (`Bebas Neue`, `Cormorant Garamond`, `Inter`, `JetBrains Mono`), Material Symbols, [Devicon](https://devicon.dev/)
 - **Layanan:** [Formspree](https://formspree.io/) untuk formulir kontak, GitHub Pages untuk hosting
 

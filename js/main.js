@@ -673,7 +673,7 @@
       dot.classList.add('on');
 
       var labeled = e.target.closest('[data-cursor]');
-      var interactive = e.target.closest('a, button, input, textarea, .phys-tile');
+      var interactive = e.target.closest('a, button, input, textarea, .sm-logo, .sm-card, .sm-chip');
 
       if (labeled) {
         label.textContent = labeled.getAttribute('data-cursor');
@@ -845,7 +845,6 @@
       loader.classList.add('is-done');
       d.body.classList.remove('is-loading');
       playHeroEntrance();
-      if (typeof window.__startTechDrop === 'function') window.__startTechDrop();
       if (hasGsap) ScrollTrigger.refresh();
     }
 
@@ -872,255 +871,130 @@
     }
   }
 
-  /* ---------- 15b. Global Bottom Viewport 2D Gravity Physics (Matter.js) ---------- */
-  (function initTechPhysics() {
-    var arena = $('#tech-arena');
-    var controls = $('#phys-controls');
-    var resetBtn = $('#phys-reset');
-    var toggleBtn = $('#phys-toggle');
-    var toggleIcon = $('#phys-toggle-icon');
-    var allTiles = arena ? $$('.phys-tile', arena) : [];
+  /* ---------- 15b. Interactive Stack Matrix (Bi-Directional Logo <-> Work Highlight) ---------- */
+  (function initStackMatrix() {
+    var root = $('#stack-matrix');
+    if (!root) return;
 
-    if (!arena || !allTiles.length || reduce || !window.Matter) {
-      if (arena) arena.hidden = true;
-      if (controls) controls.hidden = true;
-      return;
+    var logos = $$('.sm-logo', root);
+    var items = $$('[data-work-id]', root);
+    var statusEl = $('#sm-status');
+    var resetBtn = $('#sm-reset');
+    var lockedTool = null;
+
+    function getDefaultHint() {
+      return h.lang === 'en'
+        ? 'HOVER OR TAP A LOGO TO SEE RELATED WORK'
+        : 'HOVER ATAU KLIK LOGO UNTUK MELIHAT PROYEK TERKAIT';
     }
 
-    var Engine = Matter.Engine;
-    var World = Matter.World;
-    var Bodies = Matter.Bodies;
-    var Body = Matter.Body;
-    var Constraint = Matter.Constraint;
-    var Runner = Matter.Runner;
-
-    var engine = Engine.create({
-      gravity: { x: 0, y: 1.15 }
-    });
-    var runner = Runner.create();
-    var walls = [];
-    var pairs = [];
-    var started = false;
-    var isHidden = false;
-    var spawnTimers = [];
-
-    // Active pointer drag state (non-blocking passthrough for rest of page)
-    var dragPair = null;
-    var dragConstraint = null;
-    var dragPoint = { x: 0, y: 0 };
-
-    function getActiveTiles() {
-      if (window.innerWidth <= 768) {
-        return allTiles.filter(function (el) { return !el.classList.contains('phys-tile--desktop'); });
-      }
-      return allTiles;
+    function clearHighlight() {
+      root.classList.remove('has-filter');
+      logos.forEach(function (l) {
+        l.classList.remove('is-active');
+        l.setAttribute('aria-pressed', 'false');
+      });
+      items.forEach(function (it) { it.classList.remove('is-match'); });
+      if (statusEl) statusEl.textContent = getDefaultHint();
+      if (resetBtn) resetBtn.hidden = true;
     }
 
-    function getTileSize() {
-      return window.innerWidth <= 768 ? 48 : 64;
-    }
+    function highlightTool(btn, isLocked) {
+      var name = (btn.getAttribute('data-name') || '').toUpperCase();
+      var targets = (btn.getAttribute('data-targets') || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
 
-    function buildWalls() {
-      if (walls.length) World.remove(engine.world, walls);
-      var w = window.innerWidth;
-      var hgt = window.innerHeight;
-      var t = 100;
-      walls = [
-        // Viewport bottom floor
-        Bodies.rectangle(w / 2, hgt + t / 2, w + t * 2, t, { isStatic: true, friction: 0.65 }),
-        // Left wall
-        Bodies.rectangle(-t / 2, hgt / 2 - 200, t, hgt + 1000, { isStatic: true }),
-        // Right wall
-        Bodies.rectangle(w + t / 2, hgt / 2 - 200, t, hgt + 1000, { isStatic: true }),
-        // High ceiling so tossed tiles return naturally
-        Bodies.rectangle(w / 2, -520, w + t * 2, t, { isStatic: true }),
-        // Bottom-right bumper so mini Drop/Hide controls stay clear
-        Bodies.rectangle(w - 50, hgt - 30, 100, 62, {
-          isStatic: true,
-          chamfer: { radius: 24 },
-          friction: 0.1
-        })
-      ];
-
-      // Center dome bumper on desktop so tiles roll cleanly around the FF. floating menu button
-      if (w >= 960) {
-        walls.push(
-          Bodies.rectangle(w / 2, hgt - 44, 118, 92, {
-            isStatic: true,
-            chamfer: { radius: 42 },
-            friction: 0.08
-          })
-        );
-      }
-
-      World.add(engine.world, walls);
-    }
-
-    function endDrag() {
-      if (dragConstraint) {
-        World.remove(engine.world, dragConstraint);
-        dragConstraint = null;
-      }
-      if (dragPair) {
-        dragPair.el.classList.remove('is-dragging');
-        dragPair = null;
-      }
-    }
-
-    function spawnTiles() {
-      endDrag();
-      spawnTimers.forEach(clearTimeout);
-      spawnTimers = [];
-
-      if (pairs.length) {
-        World.remove(engine.world, pairs.map(function (p) { return p.body; }));
-        pairs = [];
-      }
-
-      allTiles.forEach(function (el) {
-        el.classList.remove('is-spawned', 'is-dragging');
+      root.classList.add('has-filter');
+      logos.forEach(function (l) {
+        var active = l === btn;
+        l.classList.toggle('is-active', active);
+        l.setAttribute('aria-pressed', active && isLocked ? 'true' : 'false');
       });
 
-      var active = getActiveTiles();
-      var w = window.innerWidth;
-      var size = getTileSize();
-      var pad = Math.max(size, w * 0.05);
-      var usableW = Math.max(size * 2, w - pad * 2);
-
-      // Shuffle drop sequence
-      var order = active.map(function (_, i) { return i; });
-      for (var i = order.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1));
-        var tmp = order[i]; order[i] = order[j]; order[j] = tmp;
-      }
-
-      order.forEach(function (tileIdx, step) {
-        var el = active[tileIdx];
-        var timer = setTimeout(function () {
-          var lane = (step + 0.5) / active.length;
-          var jitter = (Math.random() - 0.5) * Math.min(70, usableW * 0.1);
-          var x = Math.max(size * 0.7, Math.min(w - size * 0.7, pad + lane * usableW + jitter));
-          if (w >= 960 && Math.abs(x - w / 2) < 70) {
-            x = x < w / 2 ? w / 2 - 82 : w / 2 + 82;
-          }
-          var y = -size - Math.random() * 110;
-
-          var body = Bodies.rectangle(x, y, size, size, {
-            chamfer: { radius: Math.round(size * 0.25) },
-            restitution: 0.45,
-            friction: 0.35,
-            frictionAir: 0.012,
-            density: 0.0022
-          });
-          Body.setAngularVelocity(body, (Math.random() - 0.5) * 0.14);
-          Body.setVelocity(body, { x: (Math.random() - 0.5) * 2.2, y: 1.5 });
-
-          World.add(engine.world, body);
-          el.classList.add('is-spawned');
-          pairs.push({ el: el, body: body, size: size });
-        }, step * 55);
-
-        spawnTimers.push(timer);
+      var matchCount = 0;
+      items.forEach(function (it) {
+        var ok = targets.indexOf(it.getAttribute('data-work-id')) !== -1;
+        it.classList.toggle('is-match', ok);
+        if (ok) matchCount++;
       });
-    }
 
-    // Per-tile pointer grab so rest of viewport remains 100% clickable & scrollable
-    allTiles.forEach(function (el) {
-      el.addEventListener('pointerdown', function (e) {
-        if (isHidden) return;
-        var pair = null;
-        for (var i = 0; i < pairs.length; i++) {
-          if (pairs[i].el === el) { pair = pairs[i]; break; }
+      if (statusEl) {
+        if (h.lang === 'en') {
+          statusEl.textContent = name + ' · USED IN ' + matchCount + (matchCount === 1 ? ' ITEM' : ' ITEMS') + (isLocked ? ' (LOCKED)' : '');
+        } else {
+          statusEl.textContent = name + ' · DIPAKAI DI ' + matchCount + ' PROYEK / PENGALAMAN' + (isLocked ? ' (TERKUNCI)' : '');
         }
-        if (!pair) return;
+      }
+      if (resetBtn) resetBtn.hidden = !isLocked;
+    }
 
-        e.preventDefault();
-        endDrag();
-        dragPair = pair;
-        dragPair.el.classList.add('is-dragging');
-        dragPoint.x = e.clientX;
-        dragPoint.y = e.clientY;
+    function highlightWork(item) {
+      var id = item.getAttribute('data-work-id');
+      var name = (item.getAttribute('data-work-name') || '').toUpperCase();
 
-        dragConstraint = Constraint.create({
-          pointA: dragPoint,
-          bodyB: pair.body,
-          stiffness: 0.22,
-          damping: 0.08,
-          length: 0
-        });
-        World.add(engine.world, dragConstraint);
+      root.classList.add('has-filter');
+      items.forEach(function (it) { it.classList.toggle('is-match', it === item); });
+
+      var toolCount = 0;
+      logos.forEach(function (l) {
+        var targets = (l.getAttribute('data-targets') || '').split(',').map(function (s) { return s.trim(); });
+        var active = targets.indexOf(id) !== -1;
+        l.classList.toggle('is-active', active);
+        if (active) toolCount++;
+      });
+
+      if (statusEl) {
+        if (h.lang === 'en') {
+          statusEl.textContent = name + ' · ' + toolCount + (toolCount === 1 ? ' TOOL USED' : ' TOOLS USED');
+        } else {
+          statusEl.textContent = name + ' · ' + toolCount + ' TOOLS DIGUNAKAN';
+        }
+      }
+    }
+
+    logos.forEach(function (btn) {
+      btn.addEventListener('mouseenter', function () {
+        if (lockedTool) return;
+        highlightTool(btn, false);
+      });
+      btn.addEventListener('mouseleave', function () {
+        if (lockedTool) return;
+        clearHighlight();
+      });
+      btn.addEventListener('click', function () {
+        if (lockedTool === btn) {
+          lockedTool = null;
+          clearHighlight();
+        } else {
+          lockedTool = btn;
+          highlightTool(btn, true);
+        }
       });
     });
 
-    addEventListener('pointermove', function (e) {
-      if (!dragConstraint) return;
-      dragPoint.x = e.clientX;
-      dragPoint.y = e.clientY;
-    }, { passive: true });
-
-    addEventListener('pointerup', endDrag);
-    addEventListener('pointercancel', endDrag);
-    addEventListener('blur', endDrag);
-
-    function startPhysics() {
-      if (started) return;
-      started = true;
-      buildWalls();
-      Runner.run(runner, engine);
-      spawnTiles();
-
-      (function syncDom() {
-        for (var i = 0; i < pairs.length; i++) {
-          var p = pairs[i];
-          var half = p.size / 2;
-          var x = p.body.position.x - half;
-          var y = p.body.position.y - half;
-          p.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + p.body.angle.toFixed(3) + 'rad)';
-        }
-        raf(syncDom);
-      })();
-
-      var resizeTimer = null;
-      addEventListener('resize', function () {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(function () {
-          var w = window.innerWidth;
-          var hgt = window.innerHeight;
-          buildWalls();
-          pairs.forEach(function (p) {
-            var nx = Math.max(p.size / 2 + 8, Math.min(w - p.size / 2 - 8, p.body.position.x));
-            var ny = Math.min(hgt - p.size / 2 - 4, p.body.position.y);
-            Body.setPosition(p.body, { x: nx, y: ny });
-          });
-        }, 160);
+    items.forEach(function (item) {
+      item.addEventListener('mouseenter', function () {
+        if (lockedTool) return;
+        highlightWork(item);
       });
-    }
+      item.addEventListener('mouseleave', function () {
+        if (lockedTool) return;
+        clearHighlight();
+      });
+    });
 
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
-        if (isHidden) {
-          isHidden = false;
-          arena.classList.remove('is-hidden');
-          if (toggleIcon) toggleIcon.textContent = 'visibility_off';
-        }
-        if (!started) startPhysics();
-        else spawnTiles();
+        lockedTool = null;
+        clearHighlight();
       });
     }
 
-    if (toggleBtn) {
-      toggleBtn.addEventListener('click', function () {
-        isHidden = !isHidden;
-        arena.classList.toggle('is-hidden', isHidden);
-        if (toggleIcon) toggleIcon.textContent = isHidden ? 'visibility' : 'visibility_off';
-        if (isHidden) endDrag();
-      });
-    }
-
-    // Trigger drop smoothly right after Preloader finishes
-    window.__startTechDrop = function () {
-      setTimeout(startPhysics, 450);
-    };
+    d.addEventListener('click', function (e) {
+      if (lockedTool && !root.contains(e.target)) {
+        lockedTool = null;
+        clearHighlight();
+      }
+    });
   })();
 
   /* ---------- Boot ---------- */
